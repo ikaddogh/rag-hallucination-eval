@@ -14,6 +14,7 @@ data/papers/
 data/corpus.json
 *.pdf
 !report/*.pdf
+!report/figures/*.pdf
 
 # Model weights and caches
 *.bin
@@ -28,3 +29,11 @@ huggingface/
 
 # Notebook checkpoints
 .ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
