@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Data that must not be redistributed (copyrighted full text of arXiv papers) or is large
+data/papers/
+data/corpus.json
+*.pdf
+!report/*.pdf
+
+# Model weights and caches
+*.bin
+*.safetensors
+.cache/
+huggingface/
+
+# Secrets and local settings
+.env
+*.key
+.DS_Store
+
+# Notebook checkpoints
+.ipynb_checkpoints/

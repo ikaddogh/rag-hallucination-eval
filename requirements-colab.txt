@@ -1,0 +1,13 @@
+# Colab already ships torch; install these on top of it. bitsandbytes is installed separately in the runner notebook.
+# Pinned to the versions available on PyPI on 2026-12-16.
+# The original experiments ran on Colab with whatever versions were installed then (not recorded),
+# so exact numerical agreement with the report is not guaranteed across library versions.
+numpy==2.5.5
+pyyaml==6.0.5
+pypdf==7.4.0
+arxiv==4.1.1
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0
+transformers==5.27.1
+accelerate==1.16.0
+matplotlib==3.11.2
