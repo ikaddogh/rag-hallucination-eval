@@ -25,7 +25,7 @@ def test_end_to_end_three_configs(embedder, papers):
     qs = [{"question": "How does AgentReuse cache plans?", "type": "factual"}]
     base = run_configuration("baseline", qs, llm, None, 4, 250)
     rag = run_configuration("rag", qs, llm, index, 4, 250)
-    run_configuration("rag_prompting", qs, llm, index, 4, 300)
+    imp = run_configuration("rag_prompting", qs, llm, index, 4, 300)
     assert base[0]["model_answer"] == "answer without" and "retrieved" not in base[0]
     assert rag[0]["model_answer"] == "answer with context" and len(rag[0]["retrieved"]) == 4
     assert rag[0]["retrieved"][0]["paper_id"] == "p2"

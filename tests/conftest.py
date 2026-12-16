@@ -30,6 +30,8 @@ def embedder():
 @pytest.fixture
 def papers():
     return [
-        {"id": "p1", "title": "Paper One", "full_text": ("ZeroLeak mitigates side channel leakage in OpenSSL. " * 40)},
-        {"id": "p2", "title": "Paper Two", "full_text": ("AgentReuse caches plans for LLM agents to cut latency. " * 40)},
+        {"id": "p1", "title": "Paper One",
+         "full_text": "ZeroLeak mitigates side channel leakage in OpenSSL. " * 40},
+        {"id": "p2", "title": "Paper Two",
+         "full_text": "AgentReuse caches plans for LLM agents to cut latency. " * 40},
     ]
