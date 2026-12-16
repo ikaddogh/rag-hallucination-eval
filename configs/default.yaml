@@ -1,0 +1,38 @@
+# Default experiment configuration. These values reproduce the reported experiments.
+seed: 42
+
+paths:
+  papers_dir: data/papers
+  corpus: data/corpus.json
+  questions: results/final_question_set.json
+  results_dir: results
+
+collection:
+  query: "LLM agent tool use planning"
+  max_results: 15
+  exclude_ids: []        # arXiv IDs of off-topic papers to drop after inspection
+
+retrieval:
+  chunk_size: 1000       # characters
+  overlap: 200           # characters shared by consecutive chunks
+  min_chunk_chars: 200   # shorter trailing chunks are discarded
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  top_k: 4
+
+generation:
+  model_name: mistralai/Mistral-7B-Instruct-v0.2
+  load_in_4bit: true
+  do_sample: false       # greedy decoding for reproducible answers
+  max_new_tokens:
+    baseline: 250
+    rag: 250
+    rag_prompting: 300
+
+evaluation:
+  nli_model: roberta-large-mnli
+  refusal_window_chars: 200   # a refusal must appear in the first N characters
+  near_match_threshold: 0.9   # word-overlap threshold for a "near" quote match
+  min_claim_words: 6          # shorter sentences are not treated as claims
+  supported_fraction: 0.5     # answers with fewer entailed claims are flagged
+  manual_sample_size: 10
+  manual_sample_seed: 1
