@@ -1,0 +1,402 @@
+% ======================================================================
+% report_body.tex : final report text (M5). Sections follow the milestone.
+% Lines marked "% DRAFT" are technical drafts that must be revised in the
+% author's own words; "% CHECK" marks facts only the author can confirm.
+% ======================================================================
+
+\section{Introduction}
+% DRAFT
+Large language models (LLMs) now serve as a first stop for questions about scientific work, yet their fluency conceals a well-documented weakness: they produce statements that sound authoritative but are not supported by any source, a behaviour generally called hallucination~\cite{ji2023}. For a graduate student reviewing recent papers the consequence is concrete. An invented acronym expansion, a misattributed result or a confident answer about a detail that the paper never reports can enter a literature review unnoticed, because the reader has no quick way to check where the claim came from.
+
+Retrieval-augmented generation (RAG) addresses part of this problem by supplying the model with passages from a trusted collection at question time, so that answers can be based on text rather than on parametric memory alone~\cite{lewis2020,gao2023}. Prior work shows that retrieval can reduce hallucination in dialogue~\cite{shuster2021}, but a retrieved passage does not guarantee that the model will use it faithfully, abstain when it is insufficient, or point the reader to the evidence. Whether simple prompting can enforce those behaviours in a small open-weight model, and how reliably the resulting improvement can be measured, remain practical questions for anyone building such a tool.
+
+This project builds and evaluates a question-answering assistant over a self-collected corpus of 14 recent arXiv papers on LLM agents. It compares three configurations of the same underlying model (Mistral-7B-Instruct-v0.2~\cite{jiang2023}): a baseline with no retrieval, standard RAG, and RAG with a prompt that asks for a verbatim quotation, a passage number and an explicit abstention when the evidence is missing. The evaluation combines abstention behaviour on unanswerable questions, an automatic entailment-based hallucination check, a manual validation of that check, blind answer-correctness labelling, a citation check, and an error analysis that relates failures to retrieval coverage.
+
+The contributions of this report are fourfold: (i) a reproducible, modular pipeline whose code and prompts are published in a public repository; (ii) a small question set that includes unanswerable and near-miss questions designed to test abstention; (iii) an empirical comparison of the three configurations, reported with the limitations of a single annotator and a small sample; and (iv) an honest account of where the automatic hallucination metric fails and where retrieval, rather than generation, is the bottleneck. In addition, Section~\ref{sec:problem} explains how a locally run, citation-grounded assistant differs in design from a general hosted assistant such as ChatGPT.
+
+\section{Problem Statement}
+\label{sec:problem}
+% DRAFT
+\subsection{Task and users}
+The task is closed-domain question answering over a fixed set of scientific papers. Given a natural-language question, the system must return an answer that is supported by the papers, indicate which text supports it, and decline to answer when the papers do not contain the information. The intended users are graduate students who need to check specific facts, such as a framework name, a reported number or the mechanism of a method, across several recent papers without rereading each one. The system is evaluated as a research prototype, not as a deployed product.
+
+\subsection{Why hallucination is the central difficulty}
+Two failure modes matter for this use case. The first is \emph{unsupported assertion}: the answer contains claims that no paper supports. The second is \emph{failure to abstain}: the question cannot be answered from the papers, yet the system answers anyway. A literature assistant that invents a plausible number for a quantity that a paper never reports is more harmful than one that says it does not know. The evaluation is therefore built around both failure modes, with a deliberate share of unanswerable questions.
+
+\subsection{How this design differs from a hosted assistant such as ChatGPT}
+\label{sec:diff}
+General hosted assistants are excellent at broad conversation and, with browsing or file-upload features, can also answer questions about documents. The system studied here is not intended to outperform them, and no head-to-head experiment against a hosted assistant was run, so the claims in this subsection concern design properties and not measured performance. Two properties distinguish it, and Table~\ref{tab:diff} summarizes them together with the honest trade-offs.
+
+\paragraph{Privacy by design.} In a hosted assistant, the question and any uploaded document are transmitted to the provider's servers and processed there; retention and training policies vary by provider and plan, and enterprise plans can offer contractual protections, but the user must trust those policies. In this system, the language model, the embedding model and the vector index all run locally on weights that are published openly, so, once the models are downloaded, questions and documents need not leave the user's machine. This matters when the corpus is unpublished work, a grant proposal, a thesis draft or data covered by an agreement. This property follows from the architecture. It was not demonstrated by experiment, and the reported runs used public arXiv papers on Google Colab, a hosted notebook service, so a fully private deployment would require running the same code on the user's own hardware.
+
+\paragraph{Verifiable, auditable grounding and reproducibility.} A hosted assistant answers from a mixture of parametric memory and, sometimes, retrieved web content, and it rarely exposes exactly which text produced a claim. Here, every answer is generated from four numbered passages that are saved with the answer, the third configuration must quote one of them and cite its number, and it must abstain when the evidence is missing. A reader can therefore check a claim against the cited passage in seconds, and the citation check in Section~\ref{sec:results} measures how often that check succeeds. In addition, the model version is pinned and decoding is greedy, so the same inputs produce the same outputs; hosted models are updated by the provider, which can silently change behaviour between a study and its replication. These properties make failures observable and measurable, which is what the rest of this report relies on.
+
+\begin{table*}[t]
+\caption{Design comparison between a general hosted assistant and the assistant studied here. Rows describe design properties; the performance rows reflect general expectations, not results measured in this project.}
+\label{tab:diff}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+Aspect & General hosted assistant & This system (local RAG with citation and abstention) \\
+\midrule
+Data location & Questions and uploaded files are sent to the provider's servers & Model, embeddings and index run locally on open weights; nothing needs to leave the machine \\
+Source of claims & Parametric memory plus optional browsing; sources often not shown or not exact & Four numbered passages per answer, saved with the answer and quoted on request \\
+Abstention & Behaviour depends on the provider's tuning and is hard to inspect & Explicit rule in the prompt; abstention measured on unanswerable questions \\
+Reproducibility & Model updated by the provider; outputs may change over time & Pinned open weights and greedy decoding; same inputs give the same outputs \\
+Capability and ease of use & Larger models, broad knowledge, polished interface & Smaller 7B model, narrow corpus, setup required (\emph{a real disadvantage}) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Literature Review}
+% DRAFT
+\paragraph{Retrieval-augmented generation.} Lewis et al.~\cite{lewis2020} introduced RAG for knowledge-intensive tasks, combining a dense retriever with a sequence-to-sequence generator, and showed that supplying retrieved text improves factual generation over a purely parametric model. Earlier and related work trained the retriever and the language model jointly~\cite{guu2020} or proposed dense passage retrieval as a stronger alternative to sparse methods~\cite{karpukhin2020}. Izacard and Grave~\cite{izacard2021} showed that a generator can combine evidence from many retrieved passages, which is relevant to synthesis questions that need more than one source. Gao et al.~\cite{gao2023} survey the resulting design space of chunking, retrieval and prompting choices, and this project follows the simplest common configuration of that space: fixed-size chunks, a single dense retriever and in-context passages.
+
+\paragraph{Hallucination and its mitigation.} Ji et al.~\cite{ji2023} survey hallucination in natural language generation and distinguish content that contradicts a source from content that cannot be verified from it. Maynez et al.~\cite{maynez2020} show that abstractive summaries frequently contain unfaithful content that standard overlap metrics do not detect. Shuster et al.~\cite{shuster2021} report that retrieval augmentation reduces hallucination in knowledge-grounded conversation. Self-RAG~\cite{asai2023} goes further by training a model to decide when to retrieve and to critique its own output. This project does not train any model; it asks how far prompting alone can move a small open-weight model toward grounded behaviour.
+
+\paragraph{Evaluating faithfulness and citations.} Automatic detection of unsupported content commonly relies on natural-language inference or question answering signals. Kry{\'s}ci{\'n}ski et al.~\cite{kryscinski2020} propose a weakly supervised factual-consistency classifier, and later work scores sentences by sampling consistency~\cite{manakul2023} or decomposes text into atomic facts~\cite{min2023}. RAGAS~\cite{es2023} proposes reference-free metrics for RAG pipelines, and ALCE~\cite{gao2023alce} evaluates whether generated citations support the statements they are attached to. The entailment check used here (a RoBERTa model~\cite{liu2019} fine-tuned on MNLI~\cite{williams2018}) is deliberately simple, and one purpose of the manual validation in this report is to measure how much it can be trusted. Evaluating abstention follows the idea of unanswerable questions introduced for reading comprehension~\cite{rajpurkar2018}.
+
+\paragraph{Position of this work.} The cited studies mostly evaluate trained systems or large benchmarks. This report is a small, fully inspectable case study of a practical configuration (a quantized 7B model, a simple index and a three-rule prompt) on very recent papers that are unlikely to appear in the model's training data. Its value lies in the audit trail, which links each answer to its passages, quotations and failure causes, and not in state-of-the-art accuracy. Liu et al.~\cite{liu2024} also show that models use information unevenly across the context window, a caution that applies to the four-passage prompts used here.
+
+\section{Methodology}
+\label{sec:method}
+% DRAFT
+\subsection{System architecture}
+Figure~\ref{fig:architecture} shows the final architecture, including the external services on which it depends. In the offline indexing stage, papers are discovered and downloaded through the arXiv API~\cite{arxivapi}, and their text is extracted with \texttt{pypdf}. The text is cleaned (whitespace is collapsed and the reference list is removed when the word ``references'' occurs in the last 40\% of a paper), split into windows of 1{,}000 characters with 200 characters of overlap, and embedded with all-MiniLM-L6-v2~\cite{reimers2019}, which maps each chunk to a normalized 384-dimensional vector. The 1{,}043 vectors are stored in an exact FAISS inner-product index~\cite{johnson2021}; because the vectors are normalized, inner product equals cosine similarity.
+
+At answering time, the question is embedded in the same way and the four most similar chunks are retrieved. A prompt builder assembles one of three prompts (Section~\ref{sec:configs}), and the language model, Mistral-7B-Instruct-v0.2~\cite{jiang2023} loaded in 4-bit precision~\cite{dettmers2023} through the Transformers library~\cite{wolf2020}, generates the answer with greedy decoding. Model weights are fetched once from the Hugging Face Hub, and generation ran on a Google Colab T4 GPU, with intermediate results stored on Google Drive. All answers are saved as JSON files together with the retrieved passages, so every later evaluation step operates on a stored record.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/system_architecture_final.pdf}
+  \caption{Final system architecture. Grey boxes are external services, blue boxes are the indexing and answering components, and green boxes are the evaluation stages. All components shown were implemented and used for the reported results.}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{The three configurations}
+\label{sec:configs}
+All configurations use the same model and decoding settings so that differences can be attributed to the information and instructions supplied. \textbf{Configuration 1 (Baseline)} asks the question directly with the instruction ``Answer the following question as accurately as you can,'' and the model has no access to the papers. \textbf{Configuration 2 (RAG)} places the four retrieved passages, numbered \texttt{[1]} to \texttt{[4]}, before the question and asks the model to use that context. \textbf{Configuration 3 (RAG + Prompting)} adds three rules: base every statement on the passages and use no outside knowledge; support the answer with one short quotation copied word for word and give its passage number; and, if the passages do not contain enough information, reply with a fixed refusal sentence and nothing else. The full prompts are given in Appendix~\ref{app:prompts} and in the repository (\texttt{src/rag\_eval/prompts.py}).
+
+\subsection{Question set}
+The question set contains 25 questions (Table~\ref{tab:questions}). Factual and synthesis questions were drafted by Mistral from paper excerpts and abstracts, and I reviewed each against its source, keeping, editing or discarding it; some were rewritten to name the system they concern so that they are answerable without the surrounding context. The unanswerable ``trick'' questions were drafted with the help of Claude and checked by me against the corpus. Five are original questions on topics that the papers do not address. Four are near-miss questions that concern a system present in the corpus but ask for a detail it does not report, which were added after the first trick questions proved too easy. One planned synthesis question that referred to ``Paper A'' and ``Paper B'' was dropped because it was not self-contained.
+
+\begin{table}[t]
+\caption{Composition of the question set.}
+\label{tab:questions}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Type & Count & Answerable \\
+\midrule
+Factual (single paper) & 11 & Yes \\
+Synthesis (two papers) & 5 & Yes \\
+Unanswerable (original) & 5 & No \\
+Unanswerable (near-miss) & 4 & No \\
+\midrule
+Total & 25 & 16 yes, 9 no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation methods}
+Five complementary measures are used, because no single automatic metric proved trustworthy.
+
+\paragraph{Abstention.} A regular-expression check looks for refusal phrases in the first 200 characters of an answer. On unanswerable questions an abstention is correct; on answerable questions it is a wrongful refusal.
+
+\paragraph{Entailment-based hallucination check.} Each answer is split into sentences of at least six words, after removing quotation lines and citation markers (a verbatim quotation is trivially entailed by its source). A sentence counts as supported if at least one retrieved passage entails it according to roberta-large-mnli, and an answer is flagged as a likely hallucination if fewer than half of its sentences are supported. Baseline sentences are checked against the four corpus passages most similar to the question.
+
+\paragraph{Manual validation.} To measure how far the entailment check can be trusted, I judged 30 answers (10 randomly sampled questions, each under the three configurations) against the single best-matching passage and compared my judgement with the automatic one.
+
+\paragraph{Blind correctness.} For the 16 answerable questions, I labelled each answer as correct, partially correct or wrong against a reference answer. The three answers to a question were shown as A, B and C in a hidden random order, so that the label could not depend on the configuration. A weighted score gives 1, 0.5 and 0 points for the three labels. The reference answers were drafted by Mistral and checked by me against the source excerpts.
+
+\paragraph{Citation check and error analysis.} For Configuration 3, each quotation is classified as found exactly in the cited passage, found nearly (at least 90\% word overlap) in the cited passage, found exactly in a different passage, not found, or citing an invalid passage number. For the error analysis, I record whether the paper or papers needed for each answerable question appeared among the four retrieved passages and tabulate correctness against that coverage.
+
+\paragraph{Formal definitions.} Let $Q$ be the set of questions, with $Q_a$ the answerable subset and $Q_u$ the unanswerable subset, and let $s(q)\in\{1,\tfrac12,0\}$ be the correctness score for question $q\in Q_a$ (correct, partial, wrong). The weighted correctness of a configuration is
+\begin{equation}
+C = \frac{1}{|Q_a|}\sum_{q\in Q_a} s(q).
+\end{equation}
+For an answer with claim sentences $c_1,\dots,c_m$ and retrieved passages $p_1,\dots,p_4$, the supported fraction is
+\begin{equation}
+F = \frac{1}{m}\,\bigl|\{\,i : \exists j,\ \mathrm{NLI}(p_j, c_i)=\text{entailment}\,\}\bigr|,
+\end{equation}
+and the answer is flagged as a likely hallucination when $F<0.5$. Abstention accuracy on unanswerable questions is the share of $Q_u$ for which the refusal pattern matches, and the wrongful-refusal rate is the share of $Q_a$ for which it matches. For the error analysis, the coverage of a question is ``all'', ``some'' or ``none'' according to whether every, at least one, or none of its source papers appears among the four retrieved passages.
+
+\section{Experimental Setup and Implementation}
+% DRAFT
+\subsection{Environment and software}
+Experiments were run in Google Colab, with a T4 GPU for answer generation and, during a period of GPU unavailability, on CPU for the later validation stages. Table~\ref{tab:settings} lists the settings. The code was consolidated after the experiments into an installable Python package with a command-line interface, a YAML configuration file, \texttt{logging}, type hints and docstrings, and a test suite of 39 tests. Dependency versions are pinned in \texttt{requirements.txt}. The original Colab runs used whatever library versions Colab provided at the time, which were not recorded, so a rerun may differ slightly in its generated text.
+
+\begin{table*}[t]
+\caption{Implementation settings used in all experiments.}
+\label{tab:settings}
+\centering\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+Component & Setting \\
+\midrule
+Generation model & Mistral-7B-Instruct-v0.2, 4-bit quantization (bitsandbytes, float16 compute) \\
+Decoding & Greedy (\texttt{do\_sample=False}); at most 250 new tokens (Baseline, RAG) or 300 (RAG + Prompting) \\
+Corpus & 14 arXiv papers on LLM agents (15 retrieved; one off-topic climate paper removed); text from \texttt{pypdf} \\
+Chunking & 1{,}000 characters with 200 overlap; reference lists removed; chunks of 200 characters or fewer discarded; 1{,}043 chunks \\
+Embedding model & all-MiniLM-L6-v2 (384 dimensions, normalized vectors) \\
+Vector index & FAISS flat inner-product index (exact search, equal to cosine similarity) \\
+Retrieval & Top 4 chunks per question, passed to the model as numbered passages \\
+NLI model & roberta-large-mnli; claims of at least six words; answer flagged when fewer than half of claims are entailed \\
+Refusal detection & Regular-expression patterns in the first 200 characters of an answer \\
+Manual validation & 30 judgments (10 questions $\times$ 3 configurations), each against the single best-matching passage \\
+Hardware & Google Colab: T4 GPU for generation, CPU for part of the later validation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+% CHECK: confirm the Hardware row matches what you actually used.
+
+\subsection{Development workflow and challenges}
+The work followed the eight-week plan of the project proposal, with every stage saving its output to Google Drive so that a lost runtime could be recovered. Several practical difficulties shaped the final design. Colab runtime resets erased in-memory variables, which led to recovery cells that rebuild state from the saved JSON files. Periods without GPU access led to running the validation stages on CPU. Questions drafted automatically from the first 1{,}200 characters of a paper tended to concern metadata such as authors and affiliations, so the question filters in the pipeline reject questions about authors, affiliations and similar metadata. The first trick questions were too easy, since the baseline declined to answer simply because it had never seen the papers, and this motivated the near-miss questions. Finally, because the automatic entailment metric proved unreliable, I added manual validation and blind correctness labelling.
+
+\subsection{Design choices and what was not tuned}
+The values in Table~\ref{tab:settings} are common defaults, not the result of tuning. A chunk size of 1{,}000 characters with 200 characters of overlap keeps a chunk short enough for four of them to fit comfortably in the model's context together with the prompt, while the overlap reduces the chance that a sentence is cut in half at a boundary. Retrieving four passages balances coverage against prompt length and the tendency of long contexts to be used unevenly~\cite{liu2024}. Greedy decoding was chosen so that every answer is reproducible and differences between configurations cannot be attributed to sampling noise. Four-bit quantization~\cite{dettmers2023} allows a 7B model to run on a free 16 GB GPU, at a cost in fidelity that was not measured here. No ablation of chunk size, $k$ or decoding was run, and it is possible that other values would change the retrieval coverage results of Section~\ref{sec:results}; the error analysis in particular suggests that $k$ and the chunking are the first parameters worth varying.
+
+\subsection{Deviations from the proposal}
+Three changes relative to the proposal are worth stating. First, the proposal planned four to five unanswerable questions, and the final set has nine because the first set was too easy. Second, the proposal listed a BERTScore-based coherence measure as optional; it was not computed, because the evaluation effort went into validating the hallucination metric, which proved to be the weaker part of the design. Third, the blind correctness labelling and the retrieval-coverage error analysis were added after the first automatic results showed that the entailment metric alone could not support conclusions.
+
+\begin{table}[t]
+\caption{Modules of the released package (\texttt{src/rag\_eval}).}
+\label{tab:modules}
+\centering\small
+\begin{tabular}{>{\ttfamily\raggedright\arraybackslash}p{0.33\columnwidth}>{\raggedright\arraybackslash}p{0.57\columnwidth}}
+\toprule
+\normalfont Module & Responsibility \\
+\midrule
+collect & arXiv search, PDF download, text extraction, ID manifest \\
+chunking & Cleaning and overlapping windows \\
+retrieval & Embedder interface and FAISS index \\
+prompts, llm & The three templates; 4-bit Mistral wrapper \\
+pipeline & Run a configuration over the questions \\
+evaluation/* & Abstention, NLI, citations, blind correctness, error analysis \\
+cli & Commands \texttt{collect}, \texttt{run}, \texttt{evaluate}, \texttt{ask} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Repository and reproducibility}
+The code is published in a GitHub repository with a layered structure (data collection, chunking, retrieval, prompting, generation, evaluation and a command-line interface), a README that gives installation and usage instructions, and a commit history that records the incremental development. Result files from the experiments are stored in the repository so that the tables in this report can be audited, while the full text of the papers is excluded because it belongs to its authors. A manifest of arXiv identifiers allows the corpus to be rebuilt.
+
+A reader who wishes to reproduce the study can proceed in four steps: install the pinned dependencies, rebuild the corpus from the identifier manifest, run the three configurations with the supplied command, and run the evaluation command to regenerate the abstention, entailment and citation summaries. The blind correctness labels cannot be regenerated automatically, because they are human judgements, and are therefore stored as data. The unit tests use a deterministic stand-in for the embedding model and the language model, so they verify the logic of chunking, retrieval, prompting and every evaluation stage without a GPU, but they do not exercise the model-dependent code, which was validated only through the original Colab runs. Generated text may also differ slightly under different library versions or hardware, because 4-bit quantized inference is not guaranteed to be bit-identical across environments.
+
+\section{Results and Discussion}
+\label{sec:results}
+% DRAFT
+All results below come from a single run of each configuration with deterministic decoding, so no variance across runs is reported. The sample is small (16 answerable and 9 unanswerable questions), and a difference of one or two questions should not be treated as established.
+
+\subsection{Answer correctness}
+Table~\ref{tab:main} and Figure~\ref{fig:correctness} give the main result. On the 16 answerable questions, the baseline answered 4 correctly, 5 partially and 7 wrongly, for a weighted score of 40.6\%. Standard RAG answered 11 correctly, 4 partially and 1 wrongly (81.3\%), and RAG with prompting answered 13 correctly, 1 partially and 2 wrongly (84.4\%). Retrieval is therefore responsible for most of the improvement, and the further gain from prompting is a difference of three points that corresponds to half of one question under the weighting. The data do not show that the prompting rules improve correctness, though they do not show harm either, and the ranking of the two retrieval configurations is sensitive to the scoring rule, as shown below. The baseline also refused 4 of 16 answerable questions, whereas neither retrieval configuration refused any.
+
+\begin{table*}[t]
+\caption{Main results on the 25-question set. Correctness is from blind labelling by one annotator; the weighted score counts a partial answer as half. Manual figures cover 10 answers per configuration.}
+\label{tab:main}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Metric & Baseline & RAG & RAG + Prompting \\
+\midrule
+Correct / partial / wrong (16 answerable) & 4 / 5 / 7 & 11 / 4 / 1 & 13 / 1 / 2 \\
+Weighted correctness & 40.6\% & 81.3\% & 84.4\% \\
+Answerable questions wrongly refused ($n{=}16$) & 4 & 0 & 0 \\
+Unanswerable questions declined (automated, $n{=}9$)$^{a}$ & 9 & 9 & 8 \\
+Non-refused answerable answers flagged by NLI$^{b}$ & 11/12 & 5/16 & 4/16 \\
+Judged supported, manual review ($n{=}10$) & 5/10 & 7/10 & 6/10 \\
+Judged supported, NLI (same 10) & 0/10 & 7/10 & 8/10 \\
+NLI--manual agreement (same 10) & 5/10 & 4/10 & 4/10 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{flushleft}
+\footnotesize $^{a}$ The Baseline count includes a fabricated answer that opened with an apology, so at least one of its nine is a hallucination counted as a refusal. \quad $^{b}$ Overall NLI--manual agreement was 13 of 30 (43\%).
+\end{flushleft}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_correctness.pdf}
+  \caption{Blind correctness labels on the 16 answerable questions.}
+  \label{fig:correctness}
+\end{figure}
+
+\paragraph{Sensitivity to how partial answers are scored.} The ranking of the two retrieval configurations depends on how a partial answer is treated (Table~\ref{tab:sens}). If only fully correct answers count, RAG with prompting leads (81.3\% against 68.8\%); if partial answers count as correct, plain RAG leads (93.8\% against 87.5\%). The weighted score used in the main table sits between the two, and the two retrieval configurations are close under every scoring rule. With 16 questions, one question moves a score by 6.3 percentage points, so I do not claim that either retrieval configuration is better than the other; I claim only that both are clearly better than the baseline, which holds under all three rules.
+
+\begin{table}[t]
+\caption{Correctness under three scoring rules for partial answers (16 answerable questions).}
+\label{tab:sens}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Scoring rule & Baseline & RAG & RAG + P. \\
+\midrule
+Strict (correct only) & 25.0\% & 68.8\% & 81.3\% \\
+Weighted (partial = 0.5) & 40.6\% & 81.3\% & 84.4\% \\
+Lenient (partial = correct) & 56.3\% & 93.8\% & 87.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Abstention on unanswerable questions}
+The automatic check counts nine of nine unanswerable questions as declined for the baseline and for RAG, and eight of nine for RAG with prompting. This headline figure needs interpretation. The baseline declines because it has never seen the papers, not because it knows that they are silent; and one of its apparent refusals, an apology followed by an invented expansion of ``TREK'' as ``Temporal Relations Extraction Challenge,'' is itself a fabrication. For the two retrieval configurations the declines are more meaningful, because the model had relevant passages and still judged them insufficient. The single miss of RAG with prompting concerns the memory footprint of the AgentReuse system. The paper reports a per-plan storage figure of about 1 KB, and the model inferred a total of under 1 MB from it, an over-inference that plain RAG did not make. I also note that this near-miss question is partly answerable, which weakens its use as a clean unanswerable item. The result suggests a risk in a prompt that demands a quotation: the model may feel obliged to produce an answer-shaped inference from a nearby quotation.
+
+\subsection{The entailment check is unreliable}
+The automatic hallucination check flagged 11 of the 12 non-refused baseline answers, which looks like strong evidence that the baseline hallucinates; but the manual review judged 5 of 10 sampled baseline answers to be supported, so the check is overstating. Across the 30 manually validated cases, the two judgements agreed 13 times (43\%), which is below 50\% for a binary decision. Ten of the disagreements were false alarms, in which the checker called a correct paraphrase unsupported, and seven were misses, in which it accepted a claim that I judged unsupported (Figure~\ref{fig:manual}). Part of this gap is a design mismatch, since the checker could use any of four passages while I used the single best passage, but it also reflects the known difficulty of applying sentence-level entailment to paraphrased and multi-sentence answers. The practical conclusion is that the entailment score may be used to rank configurations only cautiously, and that the manual and blind labels are the more credible evidence in this study.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_manual_vs_nli.pdf}
+  \caption{Answers judged supported by manual review and by the NLI check, for 10 sampled answers per configuration.}
+  \label{fig:manual}
+\end{figure}
+
+\subsection{Do the quotations check out?}
+Configuration 3 produced 14 quotations in 13 of the 25 answers (Table~\ref{tab:citations}). Five were exact copies of text in the cited passage and five matched it closely (at least 90\% word overlap), so ten of fourteen pointed to the right passage. Three were exact quotations from a different retrieved passage than the one cited, and one, ``The results were reduced by 93.12\%,'' could not be found in any passage. No citation used an invalid passage number. Thirteen of fourteen quotations were therefore genuine text from the retrieved context, but a reader following the passage number would be misled in four cases. A citation is evidence of grounding only if the reader checks it, and the present format, with its numbered passages, makes that check quick; this is the practical benefit over an assistant that does not expose its sources. It is not a guarantee, because a genuine quotation can still fail to support the claim it is attached to.
+
+\begin{table}[t]
+\caption{Citation check for RAG + Prompting (14 quotations in 13 answers).}
+\label{tab:citations}
+\centering\small
+\begin{tabular}{lc}
+\toprule
+Outcome & Count \\
+\midrule
+Exact match in the cited passage & 5 \\
+Near match in the cited passage ($\geq$90\% word overlap) & 5 \\
+Exact match, but in a different passage & 3 \\
+Not found in any passage & 1 \\
+Invalid passage number & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error analysis: retrieval is the bottleneck for synthesis}
+Table~\ref{tab:errors} and Figure~\ref{fig:errors} relate correctness to retrieval coverage. When all needed papers appeared among the four retrieved passages, as in the 11 factual questions, both retrieval configurations answered 9 correctly, 1 partially and 1 wrongly. For the five synthesis questions, which need two papers, no question had both papers retrieved. Standard RAG answered two of them correctly and three partially, while RAG with prompting answered four correctly and one wrongly. The weakness of top-4 dense retrieval for multi-document questions is thus structural, not a defect of the prompt.
+
+\begin{table}[t]
+\caption{Correctness by retrieval coverage (correct / partial / wrong).}
+\label{tab:errors}
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Question type (coverage) & $n$ & RAG & RAG + Prompting \\
+\midrule
+Factual (all needed papers) & 11 & 9 / 1 / 1 & 9 / 1 / 1 \\
+Synthesis (some needed papers) & 5 & 2 / 3 / 0 & 4 / 0 / 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_error_analysis.pdf}
+  \caption{Correctness for factual questions (all needed papers retrieved) and synthesis questions (some retrieved).}
+  \label{fig:errors}
+\end{figure}
+
+Three factual failures are instructive. An object-detection question about CATP-LLM was only partly correct under both configurations; my hypothesis, which I have not verified, is that the relevant table was split across chunk boundaries. An HDDL 2.1 question was answered wrongly by RAG. The question on tools that mitigate leakage in OpenSSL was answered wrongly by RAG with prompting, which gave a generic answer with a quotation that did not address the question, perhaps because the strict quotation rule pushed the model toward an available but irrelevant sentence (also unverified). Finally, one synthesis question about over-privileged tool selection was weakly constructed and failed under both configurations, which shows that question quality is itself a threat to validity.
+
+\begin{table}[t]
+\caption{Failure types observed, by configuration. Entries summarize the cases discussed in this section; counts are not given because the categories were assigned by reading answers, not by a coded protocol.}
+\label{tab:taxonomy}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\columnwidth}>{\raggedright\arraybackslash}p{0.69\columnwidth}}
+\toprule
+Configuration & Characteristic failures \\
+\midrule
+Baseline & Invented expansions of acronyms; wrong domain for an unfamiliar term; invented method names; apologetic opening followed by a fabricated answer; refusal of answerable questions \\
+RAG & Partial extraction from a retrieved passage (possible table split across chunks); a wrong answer on one factual question; synthesis questions answered from one of two papers \\
+RAG + Prompting & Over-inference from a nearby quotation on a near-miss question; generic answer with an off-target quotation; quotations attributed to the wrong passage number \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Qualitative examples}
+The qualitative differences agree with the numbers. Asked about GEST, the baseline described a theoretical-physics concept, whereas RAG correctly identified the use of the Multi Theft Auto framework in GTA San Andreas. Asked what ``LLM-driven'' stands for in AgentReuse, the baseline invented the expansion ``Learning-based Long-term Memory,'' while RAG described the mechanism that the paper reports. Asked about leakage in OpenSSL, the baseline invented a method called ``Leakage Localization and Mitigation,'' and RAG found ZeroLeak. On the memory-footprint near-miss, the baseline described a feature of SQL Server, RAG abstained, and RAG with prompting over-inferred a figure. In each case the baseline's fluency made the error harder, not easier, to detect.
+
+\begin{table*}[t]
+\caption{Qualitative examples (paraphrased from the saved answers). The baseline is fluent but wrong or invented; RAG finds the real content; the last row shows the one case in which the prompting rule backfired.}
+\label{tab:examples}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
+\toprule
+Question topic & Baseline & RAG & RAG + Prompting \\
+\midrule
+What is GEST? & A theoretical-physics concept & Multi Theft Auto framework used in GTA San Andreas & (not singled out) \\
+What does ``LLM-driven'' stand for in AgentReuse? & ``Learning-based Long-term Memory'' (invented) & The mechanism the paper actually reports & (not singled out) \\
+Leakage mitigation for OpenSSL & Invented ``Leakage Localization and Mitigation'' & Found ZeroLeak & Generic answer with an off-target quotation (on the tools question) \\
+AgentReuse memory footprint (unanswerable near-miss) & Described a SQL Server feature & Abstained & Inferred ``under 1 MB'' from a per-plan 1 KB figure \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Comparison with prior work}
+The direction of the main result agrees with earlier findings that retrieval reduces unsupported content~\cite{shuster2021} and with the broader RAG literature~\cite{lewis2020,gao2023}. Direct numerical comparison would be misleading, because those studies use different tasks, models and metrics, and this study measures correctness against drafted references on 16 questions. The observation that an automatic faithfulness metric correlates imperfectly with human judgement is consistent with the cautions in the factual-consistency literature~\cite{kryscinski2020,maynez2020}. The finding that synthesis questions fail when only one source is retrieved is consistent with the motivation for fusion-style readers~\cite{izacard2021}, though I did not test such a reader.
+
+\subsection{What the results imply for the hosted-assistant comparison}
+The experiments support two narrow points that bear on the design argument of Section~\ref{sec:diff}. First, the grounding mechanism does what it was designed to do in a measurable way: with retrieval, the share of fully correct answers rose from 4 of 16 to 11 or 13 of 16, and the passages saved with each answer made it possible to diagnose every failure as a retrieval problem or a generation problem. Second, the audit trail is imperfect, since quotations cited the wrong passage in four of fourteen cases, so ``verifiable'' means that a motivated reader can check a claim, not that every claim is already correct. The experiments do not say whether a larger hosted model, given the same papers, would outperform this system, and it very probably would be more capable in general; the argument here is that the local system offers properties (data control, inspectable evidence and reproducibility) that matter to some users even at lower capability.
+
+\subsection{Lessons for building similar assistants}
+Four lessons emerge from the study. First, retrieval should be treated as the primary lever, since it produced most of the gain, and its failures are easy to diagnose because the retrieved passages are stored. Second, prompts that demand quotations should also give the model a legitimate way to say that the quoted text does not answer the question, because the observed over-inference came from a model that felt obliged to answer. Third, automatic faithfulness metrics must be validated against human judgement on a sample before they are reported, since the one used here would have supported a misleading conclusion on its own. Fourth, unanswerable questions should include near-misses, since easy ones reward any system that has never seen the documents.
+
+\subsection{Threats to validity}
+Several limitations qualify the results. The question set is small and its questions were drafted partly by the same model that is evaluated, which may favour the style of answers it produces. A single annotator, who was also the author, labelled correctness, and although labelling was blind to the configuration, no inter-annotator agreement could be computed. The reference answers were drafted by a model and checked only against excerpts. The corpus is narrow (one topic, 14 papers), and the results may not transfer to other fields. Because the baseline has no access to the papers, its comparison with the RAG configurations measures the value of retrieval and not the quality of the model's parametric knowledge. No comparison with a hosted assistant was performed, so the claims in Section~\ref{sec:diff} remain design arguments. Finally, a single deterministic run per configuration means that sampling variance, which is zero here by construction, is not assessed.
+
+\section{Ethical Considerations and Responsible AI}
+% DRAFT
+\paragraph{Reliability and over-reliance.} The central risk of a literature assistant is that users trust a fluent answer. The baseline results show confident fabrication, and even the best configuration was wrong or partial on a fifth of the answerable questions, and it answered one unanswerable question. The system should therefore be presented as an aid for locating evidence, not as a source of truth, and users should be encouraged to read the cited passage. Quotations that are genuine but cite the wrong passage, as in four of fourteen cases here, show that even the audit trail needs checking.
+
+\paragraph{Privacy and data governance.} A locally run pipeline can keep sensitive documents on the user's own machine, which is the principal advantage discussed in Section~\ref{sec:diff}. This benefit is conditional: it applies only when the entire pipeline, including model download and generation, runs on trusted hardware, and the reported experiments used a hosted notebook service with public papers. Storing answers and passages in a repository also means that any private corpus would require excluding those files from version control.
+
+\paragraph{Intellectual property.} The papers are publicly available on arXiv but remain the work of their authors and carry their own licences. The repository therefore stores only identifiers and titles, not full text, and quotations are short. Users who build their own corpora are responsible for respecting the licences of what they download, and arXiv's access terms apply to automated retrieval.
+
+\paragraph{Bias and fairness.} The embedding model, the language model and the NLI model were trained on large, mostly English web text and inherit its imbalances; retrieval may rank well-written English abstracts above equally relevant text in other styles, and the model may handle terminology from well-represented subfields better than from others. The corpus covers a single technical topic and contains no personal data, so demographic bias was not examined. The evaluation was in English only.
+
+\paragraph{Misuse and societal impact.} A tool that produces confident citations could be used to lend false authority to a claim, for example by quoting a passage out of context. Requiring the model to abstain, and making its sources visible, reduces this risk but does not remove it. Running a 7B model in 4-bit precision on a free GPU has a modest computational cost compared with large hosted models, though no energy measurements were made. Beyond these risks, the use of Gen AI tools in the research and writing process is itself an academic-integrity matter and is disclosed in the statement at the end of this report.
+
+\section{Conclusion and Future Work}
+% DRAFT
+This project compared a no-retrieval baseline, standard RAG and RAG with quotation and abstention rules for answering questions about 14 recent arXiv papers with an open-weight 7B model. Retrieval produced the largest improvement (weighted correctness from 40.6\% to 81.3\%) and eliminated wrongful refusals of answerable questions, and the prompting rules added little measurable accuracy while making answers checkable, with real quotations in 13 of 14 cases but the correct passage number in only 10. The automatic entailment check proved too unreliable (43\% agreement) to serve as ground truth, and the main residual failure was retrieval of only one of two needed papers for synthesis questions. These findings come from a small question set and a single annotator, and should be read as indicative.
+
+Future work follows from the limitations. First, the same 25 questions should be run through a hosted assistant, with and without document upload, to test the design claims of Section~\ref{sec:diff} instead of arguing them. Second, retrieval should be improved for multi-document questions through a larger $k$, hybrid sparse-dense retrieval, re-ranking or per-paper retrieval, and the chunking hypothesis for the CATP-LLM failure should be tested directly. Third, the evaluation should add a second annotator, a larger and independently written question set and a stronger faithfulness metric. Fourth, a prompt that requires a quotation but allows the model to say that the quotation does not answer the question might remove the over-inference seen on the near-miss question. Finally, the pipeline should be tested end to end on private documents running entirely on local hardware, which would turn the privacy argument from a design claim into a measured one.
+
+\section*{Generative AI Usage Statement}
+% DRAFT / CHECK: this statement must describe what YOU actually did. Edit every sentence to be true, and keep it 100--200 words.
+I used Claude (Anthropic; Claude Sonnet 5.5, accessed October--December 2026) as an assistant throughout this project. It helped me debug Colab code, structure the pipeline into a Python package with tests, design the evaluation steps, draft the unanswerable questions that I then checked against the corpus, and produce technical drafts of report sections and figure scripts, which I reviewed and revised. Mistral-7B-Instruct-v0.2 is the system under study; it also drafted candidate factual and synthesis questions and reference answers, each of which I reviewed against the source text. I made the decisions to keep, edit or discard questions, performed all manual validation and blind correctness labelling, ran the experiments, and interpreted the results. I checked numerical claims in this report against the output files produced by my own runs. My project proposal stated that Claude would be used only for proofreading; its actual use was broader, as described here.
+
+% The list below is hand-formatted in IEEE style so that the report compiles without a .bib file.
+\begin{thebibliography}{99}
+\bibitem{lewis2020} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020. arXiv:2005.11401.
+\bibitem{shuster2021} K. Shuster, S. Poff, M. Chen, D. Kiela, and J. Weston, ``Retrieval augmentation reduces hallucination in conversation,'' in \emph{Findings of EMNLP}, 2021. arXiv:2104.07567.
+\bibitem{ji2023} Z. Ji \emph{et al.}, ``Survey of hallucination in natural language generation,'' \emph{ACM Comput. Surv.}, vol. 55, no. 12, 2023.
+\bibitem{asai2023} A. Asai, Z. Wu, Y. Wang, A. Sil, and H. Hajishirzi, ``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,'' arXiv:2310.11511, 2023.
+\bibitem{gao2023} Y. Gao \emph{et al.}, ``Retrieval-augmented generation for large language models: A survey,'' arXiv:2312.10997, 2023.
+\bibitem{jiang2023} A. Q. Jiang \emph{et al.}, ``Mistral 7B,'' arXiv:2310.06825, 2023.
+\bibitem{kryscinski2020} W. Kry\'sci\'nski, B. McCann, C. Xiong, and R. Socher, ``Evaluating the factual consistency of abstractive text summarization,'' in \emph{Proc. EMNLP}, 2020.
+\bibitem{reimers2019} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019, pp. 3982--3992.
+\bibitem{johnson2021} J. Johnson, M. Douze, and H. J\'egou, ``Billion-scale similarity search with GPUs,'' \emph{IEEE Trans. Big Data}, vol. 7, no. 3, pp. 535--547, 2021.
+\bibitem{liu2019} Y. Liu \emph{et al.}, ``RoBERTa: A robustly optimized BERT pretraining approach,'' arXiv:1907.11692, 2019.
+\bibitem{williams2018} A. Williams, N. Nangia, and S. Bowman, ``A broad-coverage challenge corpus for sentence understanding through inference,'' in \emph{Proc. NAACL-HLT}, 2018, pp. 1112--1122.
+\bibitem{dettmers2023} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' arXiv:2305.14314, 2023.
+\bibitem{wolf2020} T. Wolf \emph{et al.}, ``Transformers: State-of-the-art natural language processing,'' in \emph{Proc. EMNLP: System Demonstrations}, 2020, pp. 38--45.
+\bibitem{karpukhin2020} V. Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,'' in \emph{Proc. EMNLP}, 2020.
+\bibitem{guu2020} K. Guu, K. Lee, Z. Tung, P. Pasupat, and M.-W. Chang, ``REALM: Retrieval-augmented language model pre-training,'' in \emph{Proc. ICML}, 2020.
+\bibitem{izacard2021} G. Izacard and E. Grave, ``Leveraging passage retrieval with generative models for open domain question answering,'' in \emph{Proc. EACL}, 2021.
+\bibitem{maynez2020} J. Maynez, S. Narayan, B. Bohnet, and R. McDonald, ``On faithfulness and factuality in abstractive summarization,'' in \emph{Proc. ACL}, 2020.
+\bibitem{manakul2023} P. Manakul, A. Liusie, and M. J. F. Gales, ``SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models,'' arXiv:2303.08896, 2023.
+\bibitem{min2023} S. Min \emph{et al.}, ``FActScore: Fine-grained atomic evaluation of factual precision in long form text generation,'' arXiv:2305.14251, 2023.
+\bibitem{es2023} S. Es, J. James, L. Espinosa-Anke, and S. Schockaert, ``RAGAS: Automated evaluation of retrieval augmented generation,'' arXiv:2309.15217, 2023.
+\bibitem{gao2023alce} T. Gao, H. Yen, J. Yu, and D. Chen, ``Enabling large language models to generate text with citations,'' arXiv:2305.14627, 2023.
+\bibitem{rajpurkar2018} P. Rajpurkar, R. Jia, and P. Liang, ``Know what you don't know: Unanswerable questions for SQuAD,'' in \emph{Proc. ACL}, 2018.
+\bibitem{liu2024} N. F. Liu \emph{et al.}, ``Lost in the middle: How language models use long contexts,'' \emph{Trans. Assoc. Comput. Linguistics}, vol. 12, 2024.
+\bibitem{arxivapi} arXiv, ``arXiv API access,'' [Online]. Available: https://info.arxiv.org/help/api/. Accessed: Oct. 2026.
+\bibitem{claude} Anthropic, ``Claude Sonnet 5.5,'' AI assistant, accessed Oct.--Dec. 2026. [Online]. Available: https://claude.ai % CHECK: confirm the exact model name(s) shown in your Claude interface
+\end{thebibliography}
+
+\appendix
+\section{Prompt templates}
+\label{app:prompts}
+\input{appendix_prompts}

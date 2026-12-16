@@ -1,0 +1,63 @@
+% ======================================================================
+% main.tex : ICML wrapper for the final report (milestone M5).
+% Keep this file in the SAME Overleaf project as the official ICML template
+% files (icml2025.sty / icml2026.sty, .bst, fancyhdr.sty, ...). If an official
+% style file is found it is used automatically; otherwise a plain two-column
+% fallback is used so the file still compiles (NOT the final ICML look).
+% ======================================================================
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+% IEEE-style numeric citations (the course asks for IEEE references), set before ICML loads natbib.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+
+\newif\ifhaveicml
+\IfFileExists{icml2026.sty}{\usepackage[accepted]{icml2026}\haveicmltrue}{%
+\IfFileExists{icml2025.sty}{\usepackage[accepted]{icml2025}\haveicmltrue}{%
+\IfFileExists{icml2024.sty}{\usepackage[accepted]{icml2024}\haveicmltrue}{\haveicmlfalse}}}
+
+\ifhaveicml\else
+  \usepackage[numbers,sort&compress]{natbib}
+  \usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+  \newenvironment{icmlauthorlist}{\begin{center}}{\end{center}}
+  \newcommand{\icmltitle}[1]{\begin{center}{\Large\bfseries #1}\end{center}}
+  \newcommand{\icmlauthor}[2]{#1}
+  \newcommand{\icmlaffiliation}[2]{}
+  \newcommand{\icmlcorrespondingauthor}[2]{}
+  \newcommand{\icmlkeywords}[1]{}
+  \newcommand{\icmltitlerunning}[1]{}
+  \newcommand{\icmlsetsymbol}[2]{}
+  \newcommand{\printAffiliationsAndNotice}[1]{}
+\fi
+
+\icmltitlerunning{RAG-Based Question Answering over Scientific Papers with Hallucination Evaluation}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{RAG-Based Question Answering over Scientific Papers\\with Hallucination Evaluation}
+
+\icmlsetsymbol{equal}{*}
+\begin{icmlauthorlist}
+\icmlauthor{Isaac Kwarteng-Addo}{inst}
+\end{icmlauthorlist}
+\icmlaffiliation{inst}{Graduate student, Northeastern University (IE 7374 Generative AI)} % CHECK: confirm program/college wording
+\icmlcorrespondingauthor{Isaac Kwarteng-Addo}{ikaddogh@gmail.com}
+\icmlkeywords{retrieval-augmented generation, hallucination, question answering, scientific literature}
+\vskip 0.3in
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+]
+
+\printAffiliationsAndNotice{}
+
+\input{report_body}
+
+\end{document}

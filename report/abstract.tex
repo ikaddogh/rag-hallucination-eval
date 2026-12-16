@@ -1,0 +1,15 @@
+% DRAFT: rewrite in your own words
+Large language models answer questions about recent research fluently but often invent details, which is a serious
+problem for graduate students who use them to review literature. This project evaluates whether retrieval and
+prompting reduce such hallucinations when an open-weight model, Mistral-7B-Instruct-v0.2, answers questions about
+a self-collected corpus of 14 arXiv papers. Three configurations are compared on 25 questions (11 factual, 5
+synthesis and 9 deliberately unanswerable): a baseline without retrieval, standard retrieval-augmented generation
+(RAG), and RAG with a prompt that requires a verbatim quotation, a passage number and an explicit abstention when the
+evidence is missing. On the 16 answerable questions, a single annotator labelled answers blind to their source. The
+weighted correctness score rose from 40.6\% (baseline) to 81.3\% (RAG) and 84.4\% (RAG with prompting), and the
+baseline refused 4 of 16 answerable questions where both retrieval configurations refused none. The
+prompting variant answered one near-miss unanswerable question that plain RAG declined, and its quotations were real
+text in 13 of 14 cases but pointed to the cited passage in only 10. An automatic entailment checker agreed with manual
+judgement on just 43\% of 30 cases, so I treat it as a noisy screening tool. Failures concentrated in synthesis
+questions, where retrieval never returned both required papers. The study is small and uses one annotator, so
+the results are indicative rather than conclusive.
