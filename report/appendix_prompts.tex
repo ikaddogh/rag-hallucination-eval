@@ -1,29 +1,16 @@
-\begin{table*}[t]
+\begin{table}[!ht]
 \caption{Prompt templates used in the three configurations. Placeholders in braces are filled in at run time.}
 \label{tab:prompts}
-\centering
-\begin{tabular}{>{\ttfamily\scriptsize\raggedright\arraybackslash}p{0.30\textwidth}>{\ttfamily\scriptsize\raggedright\arraybackslash}p{0.30\textwidth}>{\ttfamily\scriptsize\raggedright\arraybackslash}p{0.30\textwidth}}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\columnwidth}>{\ttfamily\scriptsize\raggedright\arraybackslash}p{0.7\columnwidth}}
 \toprule
-{\normalfont\small\textbf{Baseline}} & {\normalfont\small\textbf{RAG}} & {\normalfont\small\textbf{RAG + Prompting}} \\
+\textbf{Configuration} & \normalfont\small\textbf{Prompt} \\
 \midrule
-Answer the following question as accurately as you can:\par\medskip
-\{question\}
-&
-Use the following context to answer the question.\par\medskip
-Context:\par
-\{context\}\par\medskip
-Question: \{question\}\par\medskip
-Answer:
-&
-You are a careful research assistant. Answer the question using ONLY the numbered context passages below. Do not use any outside knowledge.\par\medskip
-Rules:\par
-1. Base every statement on the context passages.\par
-2. Support your answer with one short quote copied word for word from a passage, and give the passage number, like this: Quote: \char34...\char34{} [2]\par
-3. If the context does not contain enough information to answer the question, reply with exactly: \char34The provided papers do not contain enough information to answer this question.\char34{} and nothing else.\par\medskip
-Context:\par
-\{context\}\par\medskip
-Question: \{question\}\par\medskip
-Answer: \\
+Baseline & Answer the following question as accurately as you can:\par\medskip \{question\} \\
+\midrule
+RAG & Use the following context to answer the question.\par\medskip Context:\par \{context\}\par\medskip Question: \{question\}\par\medskip Answer: \\
+\midrule
+RAG + Prompting & You are a careful research assistant. Answer the question using ONLY the numbered context passages below. Do not use any outside knowledge.\par\medskip Rules:\par 1. Base every statement on the context passages.\par 2. Support your answer with one short quote copied word for word from a passage, and give the passage number, like this: Quote: \char34...\char34{} [2]\par 3. If the context does not contain enough information to answer the question, reply with exactly: \char34The provided papers do not contain enough information to answer this question.\char34{} and nothing else.\par\medskip Context:\par \{context\}\par\medskip Question: \{question\}\par\medskip Answer: \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
