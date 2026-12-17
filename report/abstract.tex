@@ -1,15 +1,1 @@
-% DRAFT: rewrite in your own words
-Large language models answer questions about recent research fluently but often invent details, which is a serious
-problem for graduate students who use them to review literature. This project evaluates whether retrieval and
-prompting reduce such hallucinations when an open-weight model, Mistral-7B-Instruct-v0.2, answers questions about
-a self-collected corpus of 14 arXiv papers. Three configurations are compared on 25 questions (11 factual, 5
-synthesis and 9 deliberately unanswerable): a baseline without retrieval, standard retrieval-augmented generation
-(RAG), and RAG with a prompt that requires a verbatim quotation, a passage number and an explicit abstention when the
-evidence is missing. On the 16 answerable questions, a single annotator labelled answers blind to their source. The
-weighted correctness score rose from 40.6\% (baseline) to 81.3\% (RAG) and 84.4\% (RAG with prompting), and the
-baseline refused 4 of 16 answerable questions where both retrieval configurations refused none. The
-prompting variant answered one near-miss unanswerable question that plain RAG declined, and its quotations were real
-text in 13 of 14 cases but pointed to the cited passage in only 10. An automatic entailment checker agreed with manual
-judgement on just 43\% of 30 cases, so I treat it as a noisy screening tool. Failures concentrated in synthesis
-questions, where retrieval never returned both required papers. The study is small and uses one annotator, so
-the results are indicative rather than conclusive.
+Large language models can respond to inquiries regarding contemporary research with ease; however, they frequently fabricate information, posing a significant issue for graduate students who rely on them for literature reviews. This project assesses whether incorporating retrieval and prompting techniques can mitigate these inaccuracies when the open-weight model Mistral-7B-Instruct-v0.2 addresses questions concerning a self-compiled set of 14 arXiv papers. Three experimental setups are analyzed across 25 questions (11 factual, 5 synthesis, and 9 intentionally unanswerable): a baseline without retrieval, standard retrieval-augmented generation (RAG), and RAG enhanced with a prompt that requires a verbatim quotation, the passage number, and an explicit acknowledgment when evidence is absent. For the 16 answerable questions, one annotator evaluated the responses without knowing their origin. The weighted correctness score improved from 40.6\% for the baseline to 81.3\% with RAG and 84.4\% with prompting; the baseline refused 4 of the 16 answerable questions, whereas neither retrieval configuration declined any. The prompted version answered one near-miss unanswerable question that standard RAG declined, and its quotations were genuine text in 13 of 14 instances but pointed to the correct passage in only 10. An automatic entailment checker agreed with manual assessment in merely 43\% of 30 cases, so it is treated as a noisy screening tool. Most errors occurred on synthesis questions, where retrieval never returned both required papers. Given its limited scope and reliance on a single annotator, this study offers suggestive rather than definitive outcomes.

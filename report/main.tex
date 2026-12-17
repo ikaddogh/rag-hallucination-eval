@@ -11,15 +11,14 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{hyperref}
 
 % IEEE-style numeric citations (the course asks for IEEE references), set before ICML loads natbib.
 \PassOptionsToPackage{numbers,sort&compress}{natbib}
 
 \newif\ifhaveicml
-\IfFileExists{icml2026.sty}{\usepackage[accepted]{icml2026}\haveicmltrue}{%
-\IfFileExists{icml2025.sty}{\usepackage[accepted]{icml2025}\haveicmltrue}{%
-\IfFileExists{icml2024.sty}{\usepackage[accepted]{icml2024}\haveicmltrue}{\haveicmlfalse}}}
+\usepackage[accepted]{icml2025}
+\haveicmltrue
+\setcitestyle{square,comma,numbers}
 
 \ifhaveicml\else
   \usepackage[numbers,sort&compress]{natbib}
