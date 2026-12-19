@@ -1,0 +1,212 @@
+[
+  {
+    "config": "Baseline",
+    "idx": 0,
+    "question": "How does TREK's benchmarking approach ensure the feasibility and executability of produced itineraries, and how does HyperAgent's planning approach improve tool-use performance in complex tasks?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG",
+    "idx": 0,
+    "question": "How does TREK's benchmarking approach ensure the feasibility and executability of produced itineraries, and how does HyperAgent's planning approach improve tool-use performance in complex tasks?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 0,
+    "question": "How does TREK's benchmarking approach ensure the feasibility and executability of produced itineraries, and how does HyperAgent's planning approach improve tool-use performance in complex tasks?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "Baseline",
+    "idx": 1,
+    "question": "How can AgentReuse, a plan reuse mechanism for LLM-driven agents, reduce latency and improve safety in tool selection for LLM agents?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG",
+    "idx": 1,
+    "question": "How can AgentReuse, a plan reuse mechanism for LLM-driven agents, reduce latency and improve safety in tool selection for LLM agents?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 1,
+    "question": "How can AgentReuse, a plan reuse mechanism for LLM-driven agents, reduce latency and improve safety in tool selection for LLM agents?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 2,
+    "question": "How can LLMs be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL, while ensuring that LLM-generated patches do not lead to over-privileged tool selection and potential security risks?",
+    "nli_supported": false,
+    "my_supported": false
+  },
+  {
+    "config": "RAG",
+    "idx": 2,
+    "question": "How can LLMs be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL, while ensuring that LLM-generated patches do not lead to over-privileged tool selection and potential security risks?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 2,
+    "question": "How can LLMs be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL, while ensuring that LLM-generated patches do not lead to over-privileged tool selection and potential security risks?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 3,
+    "question": "What system does the engine execute the Graph of Events in Space and Time (GEST)?",
+    "nli_supported": false,
+    "my_supported": false
+  },
+  {
+    "config": "RAG",
+    "idx": 3,
+    "question": "What system does the engine execute the Graph of Events in Space and Time (GEST)?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 3,
+    "question": "What system does the engine execute the Graph of Events in Space and Time (GEST)?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 6,
+    "question": "What are the constituent parts of the approach for building large language model (LLM) agents, as presented in the literature?",
+    "nli_supported": false,
+    "my_supported": false
+  },
+  {
+    "config": "RAG",
+    "idx": 6,
+    "question": "What are the constituent parts of the approach for building large language model (LLM) agents, as presented in the literature?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 6,
+    "question": "What are the constituent parts of the approach for building large language model (LLM) agents, as presented in the literature?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "Baseline",
+    "idx": 8,
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "nli_supported": false,
+    "my_supported": false
+  },
+  {
+    "config": "RAG",
+    "idx": 8,
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 8,
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "Baseline",
+    "idx": 9,
+    "question": "What is the name of the framework suggested in \"HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents\" for carrying out dynamic planning and execution?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG",
+    "idx": 9,
+    "question": "What is the name of the framework suggested in \"HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents\" for carrying out dynamic planning and execution?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 9,
+    "question": "What is the name of the framework suggested in \"HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents\" for carrying out dynamic planning and execution?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 12,
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG",
+    "idx": 12,
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 12,
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "nli_supported": true,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 13,
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG",
+    "idx": 13,
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 13,
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "nli_supported": false,
+    "my_supported": true
+  },
+  {
+    "config": "Baseline",
+    "idx": 14,
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "nli_supported": false,
+    "my_supported": false
+  },
+  {
+    "config": "RAG",
+    "idx": 14,
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "nli_supported": true,
+    "my_supported": false
+  },
+  {
+    "config": "RAG + Prompting",
+    "idx": 14,
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "nli_supported": true,
+    "my_supported": false
+  }
+]

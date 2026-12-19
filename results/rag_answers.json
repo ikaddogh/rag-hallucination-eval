@@ -1,0 +1,777 @@
+[
+  {
+    "question": "How does TREK's benchmarking approach ensure the feasibility and executability of produced itineraries, and how does HyperAgent's planning approach improve tool-use performance in complex tasks?",
+    "type": "synthesis",
+    "model_answer": "TREK's benchmarking approach ensures the feasibility and executability of produced itineraries by using a fully deterministic, no-LLM-judge evaluator that is coupled with a human-verified gold standard. This gold standard demonstrably attains the maximum route/entity/budget infeasibility and has an explicit efficiency axis over a single, jointly-feasible itinerary. The benchmark also establishes the value of stateful environments and execution-based scoring through benchmarks like \ud835\udf0f-bench, WebArena, OSWorld, GAIA, AgentBench, ToolBench, API-Bank, and SWE-bench.\n\nTREK's top score is hard-but-in-band, meaning it is not a broken one, and there is headroom to a demonstrably reachable 1.0. The benchmark studies the phenomenon of feasible synthesis breakdown and the shifting bottleneck with capability. The universal bottleneck is implicit-need satisfaction (D1), which is the sole dimension the frontier model still fails at scale, clearing it on only 46.3% of applicable",
+    "retrieved": [
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.6386398077011108,
+        "text": "al, TravelBench, and this parallel wave\u2014couples a fully deterministic, no-LLM-judge evaluator with a human-verified gold that demonstrably attains the maximum, typed route/enti- ty/budget infeasibility, and an explicit efficiency axis over a single, jointly-feasible itinerary (Table 1). 2.2 Realistic Agent Environments and Verifiable Planning Beyond travel, benchmarks establish the value of stateful environ- ments and execution-based scoring. \ud835\udf0f-bench [106] evaluates tool- agent-user interaction against a deterministic database end-state; WebArena [114] and OSWorld [103] score real web and desktop workflows by execution; GAIA [54] checks normalized answers to cross-tool research questions; and AgentBench [50], ToolBench [68], API-Bank [49], and SWE-bench [39] probe tool orchestration and code-issue resolution. Best-system success spans a broad band\u2014for calibration, archived \ud835\udf0f-bench reports 46.0% airline / 69.2% retail pass\u2014so TREK\u2019s 46.2% top full-plan-perfect rate on feasible tasks (RQ"
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.6064594984054565,
+        "text": "tness one, so we hold efficiency out of the correctness headline (cost\u2013quality scatter, Appendix Figure 5). 6 Conclusion We introduced TREK, a benchmark for feasible itinerary synthesis: one plan jointly constraint-correct, hallucination-free, executable, and responsive to a traveler\u2019s unstated needs, scored by a determin- istic no-judge evaluator against a human-verified gold that scores 1.0 on all 800 tasks, so every gap is an agent limitation. Across 15 agents the strongest is fully feasible on only 46.2% of solvable tasks (median 6.6%, floor 0.0%): implicit-need satisfaction is the bottleneck and rises with capability, spatio-temporal reachability separates planners from non-planners, and neither reasoning nor extra tokens closes the gap (limitations in Appendix F). References [1] AAA. 2017. Foodie Travelers Are Embracing the Culinary Travel Trend. https://newsroom.aaa.com/2017/04/foodie-travelers-embracing-culinary- travel-trend/. AAA Newsroom travel release; Accessed 2026-02-09. "
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.6055082082748413,
+        "text": "n only 46.2% of solvable tasks; the median of the 15 reaches just 6.6%, and the floor is 0.0%. TREK\u2019s top score is thus hard-but-in-band \u2014 not a broken one (\u00a72 calibrates against \ud835\udf0f-bench and related agentic benchmarks) \u2014 with headroom to a demonstrably reachable 1.0 the phenomenon we study. Research questions and findings. We organize the study around three questions, resolving each where it is asked: \u2022 RQ1: Can frontier LLM agents synthesize a fully-feasible itinerary? No \u2014 46.2% at the top, 6.6% at the median, 0.0% at the floor. \u2022 RQ2: Where does feasible synthesis break down, and how does the bottleneck shift with capability? Implicit-need sat- isfaction (D1) is the universal bottleneck: it is the sole dimension the frontier model still fails at scale, clearing it on only 46.3% of applicable tasks while clearing every other dimension on at least 86.7% \u2014 and a top-two failure for every one of the 15 agents. The bottleneck rises with capability: weak models fail every di- mension, whi"
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.6014455556869507,
+        "text": "ized models invest extra computation in deliberation for complex multi-step problems [33, 62, 99]. Under strict tool schemas, longer deliberation can induce format drift, redundant calls, and \u201coverthinking\u201d [21]. Prior benchmarks rarely contrast reasoning and instruct behavior under identical production-style interfaces; our experiments (\u00a75.4) surface a reasoning-vs-controllability tension in this regime\u2014with higher token spend not tracking higher task accuracy\u2014though as a single-pair, cross-version observation rather than a perfectly controlled ablation. 3 The TREK Benchmark TREK comprises 800 multi-constraint travel-planning tasks\u2014533 feasible and 267 provably infeasible\u2014grounded in a synthetic, in- ternally consistent knowledge base of 212,530 records (flights, Preprint, , Jinhu Qi, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, and Irwin King Table 1: TREK versus representative planning and agent benchmarks. Scoring: rule-based (Rules, no LLM judge), LLM-structuring- "
+      }
+    ]
+  },
+  {
+    "question": "How can AgentReuse, a plan reuse mechanism for LLM-driven agents, reduce latency and improve safety in tool selection for LLM agents?",
+    "type": "synthesis",
+    "model_answer": "AgentReuse, a plan reuse mechanism for LLM-driven agents, can reduce latency by reusing previously generated plans instead of generating new ones from scratch. This is achieved by storing plan texts in a structured format and defining similarity between requests accurately. By effectively reusing plans, AgentReuse can reduce the plan generation latency, which is proportional to the length of the plan text. In the experimental results mentioned in the context, AgentReuse achieved a plan reuse rate of 93%, reducing latency by 93.12%. Additionally, the improved similarity definition between requests led to a 6.8 percentage point increase in the F1 score and a 13.06 percentage point increase in accuracy.\n\nRegarding safety in tool selection for LLM agents, AgentReuse can improve safety by reusing plans that have already been proven effective in similar situations. This reduces the risk of selecting an inappropriate tool or generating a plan with incorrect steps. By leveraging the knowledge gained from previous plans, AgentReuse can help ensure that LLM agents select the most appropriate tools for the given task, leading to better overall performance and safety.",
+    "retrieved": [
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.7245426177978516,
+        "text": "proposes and implements AgentReuse, a mechanism that can effectively reuse plans generated by LLM-driven agents, and tests the effectiveness and extra costs of this mechanism on a real-world dataset. Experimental results show that compared to existing meth- ods, AgentReuse performs better in defining similarity between requests. By storing plan texts in a structured format, it achieves effective reuse of plans. Compared with not using a reuse mecha- nism, it can reduce latency by 93.12%. In actual real-world operating environments, the tasks faced by agents are often more complex. As an exploratory work, the AgentReuse designed and implemented by us may not be able to handle all situations and needs to be modified and improved by combining characteristics from more practical scenarios. Today, LLMs have integrated into our lives, but LLM-driven agents have not yet been applied on a large scale. We hope this work can help promote the practical landing of agent applications, especially LL"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.7092089653015137,
+        "text": "ay, LLMs have integrated into our lives, but LLM-driven agents have not yet been applied on a large scale. We hope this work can help promote the practical landing of agent applications, especially LLM-driven AIoT applications. 9 "
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.7034285664558411,
+        "text": "al-world dataset. The results show that compared to existing methods, AgentReuse achieves an effective plan reuse rate of 93%. The F1 score for similar- ity definition increased by 6.8 percentage points, accuracy increased by 13.06 percentage points, and latency was re- duced by 93.12%. 2 Background and Related Work Focusing on the research theme of this paper, this section briefly introduces the background knowledge and recent research progress in two aspects: LLM-driven agents and caching & reuse methods. 2.1 LLM-driven Agents An agent is an autonomous algorithmic system capable of environ- mental perception, decision-making, and action execution, and has always been a key focus of research in both academia and indus- try. The original intention of developing agents was to simulate the intelligent behavior of humans or other organisms, aiming to solve problems or execute tasks automatically. However, traditional agents face major challenges as they usually rely on heuristic rules or "
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6975725293159485,
+        "text": "cuting plans, and returning responses, and provided a formal description. Additionally, this section defined reusable and non-reusable requests, clarifying the importance of designing meth- ods for accurate similarity definition and effective plan reuse. 4 Reuse Mechanism Design This section introduces the specific content of the reuse mechanism for LLM-driven agents proposed in this paper, AgentReuse, and explains the workflow of AgentReuse using examples. When an LLM-driven agent serves a user, it receives a request \ud835\udc5e\ud835\udc56 , utilizes the LLM\u2019s planning capability to obtain a plan text \ud835\udc5d\ud835\udc56 , and finally uses tools to execute the plan to get a response \ud835\udc5f\ud835\udc56 . The plan is generated by the LLM, and the plan generation latency \ud835\udc61\ud835\udc5d is proportional to the length of the plan text; the longer the plan text, the larger \ud835\udc61\ud835\udc5d . Using AutoGen [53] as the agent framework and OpenAI\u2019s GPT-4 API as the LLM, 100 tests were conducted on a real-world dataset [40]. The results indicate that the average plan gener"
+      }
+    ]
+  },
+  {
+    "question": "How can LLMs be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL, while ensuring that LLM-generated patches do not lead to over-privileged tool selection and potential security risks?",
+    "type": "synthesis",
+    "model_answer": "LLMs can be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL by automatically detecting and patching the vulnerabilities using a framework called ZeroLeak. This framework uses LLMs to generate patches for various leakage types, such as secret-dependent memory access patterns, conditional execution, varying loop sizes, and Spectre-v1 gadgets. The toolchain tests binaries for leakage and Spectre detection tools and then generates security patches to be included in the source files.\n\nTo ensure that LLM-generated patches do not lead to over-privileged tool selection and potential security risks, the framework allows for the patches to be reviewed and revised by the library authors before being implemented. The code generated by the LLM is shared with the library authors with a full disclaimer that it is not generated by human. Additionally, the framework utilizes a comprehensive study of state-of-the-art LLMs, such as OpenAI GPT, Google PaLM 2, and Meta LLaMA, to ensure the generated patches are effective and efficient.\n\nFrom a CI/CD perspective, the proposed framework allows for the patch",
+    "retrieved": [
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.7278337478637695,
+        "text": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching M. Caner Tol Worcester Polytechnic Institute mtol@wpi.edu Berk Sunar Worcester Polytechnic Institute sunar@wpi.edu Abstract Security critical software, e.g., OpenSSL, comes with numerous side-channel leakages left unpatched due to a lack of resources or experts. The situation will only worsen as the pace of code development accelerates, with devel- opers relying on Large Language Models (LLMs) to au- tomatically generate code. In this work, we explore the use of LLMs in generating patches for vulnerable code with microarchitectural side-channel leakages. For this, we investigate the generative abilities of powerful LLMs by carefully crafting prompts following a zero-shot learning approach. All generated code is dynamically analyzed by leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre"
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.6856424808502197,
+        "text": "going debate on AI ethics and regulations. We instead will share the code with the library authors for their revision with a full disclaimer that they are not generated by human. 13 10. Conclusion In this work, we introduced ZeroLeak, the first frame- work that uses LLMs to automatically detect and patch side-channel vulnerabilities in software. We demonstrated the effectiveness and efficiency of our framework with an extensive evaluation of several leakage types, such as secret- dependent memory access patterns, conditional execution, varying loop sizes as well as Spectre-v1 gadgets. We show that our tool can automatically patch leakage points in C and Javascript. Our tool was able to patch side-channel leakage in security-critical libraries that are not maintained but used by millions of people, such as aes-js, base64-js and node- forge in less than 1.5 hours for only cents per patch. Finally, we showed our tool can automatically patch a real-world Spectre-v1 instance in OpenSSL. Ack"
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.6546707153320312,
+        "text": "r goal is to utilize LLMs via API access to bring down the cost of patch deployment to cents per microarchitectural leakage. 1.1. Contributions \u2022 We present the first comprehensive study of state-of-the- art LLMs, i.e., OpenAI GPT, Google PaLM 2, and Meta LLaMA, to automatically patch microarchitectural vulner- abilities such as secret dependent (non-constant time) code and Spectre v1 gadgets. \u2022 We build a toolchain that tests binaries for leakage and Spectre detection tools, specifically Microwalk [52], Pitchfork [9], Spectector [20], and KLEESpectre [46], and then automatically generates security patches to be included in the source files using LLMs. \u2022 From a Continuous Integration/Continuous Development (CI/CD) perspective in the software development life cy- cle, the proposed framework allows us to patch the source code (e.g., C/C++, Javascript, etc.) while testing the binary after compilation on a target machine. Compared to binary patching, we retain the ability to review and rev"
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.65253084897995,
+        "text": "ity-critical libraries lack any form of testing within their CI/CD pipelines for constant-time property [9]. To the best of our knowledge, for the first time, we propose an automated tool that generates constant-time implementation based on LLMs. 6.1. Evaluating Side-Channel Leakage We address a side-channel leakage by assuming a ro- bust adversary (evaluator) with extensive access to runtime events, including memory accesses and the execution path. The adversary can also select and modify any secret system input. In the context of cache attacks, the adversary treats memory accesses as a leakage vector, gathering all memory accesses throughout the execution with various secret values. If a relationship between different secrets and memory access variation is found, the adversary can pinpoint in- structions related to secret-dependent memory accesses and reveal potential leakages. Various tools exist in the software verification landscape to detect such leakages, each capable of ascerta"
+      }
+    ]
+  },
+  {
+    "question": "What system does the engine execute the Graph of Events in Space and Time (GEST)?",
+    "type": "factual",
+    "model_answer": "The engine executes the Graph of Events in Space and Time (GEST) deterministically through the Multi Theft Auto framework in GTA San Andreas. The output is a film plus the world behind it, with synchronized actors playing a multi-scene story under automatic camera tracks. The engine verifies the graph before executing it and maps events to frames with per-frame spatial, temporal, and semantic ground truth. The engine also enforces constraints from Allen\u2019s interval algebra and supports logical and semantic relation types. The system is unique as it is the first to exercise the full expressive capacity of the GEST representation in one pipeline. Every operation of every agent passes through the state backend, which holds the world state and re-shapes what the tools offer after every choice, enforcing POI capacity for exclusive-use objects and walking the dependency graph before accepting any choice.",
+    "retrieved": [
+      {
+        "paper_id": "2604.10383v4",
+        "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+        "score": 0.6305248737335205,
+        "text": "tches the original at 0.83 F1 on its events, each action with its participants (0.55 for a random scenario of the same kind), and 0.77 on their ordering (0.43 random). End to end: the standard staged pipeline produced 0 executable specifications in 50 attempts; our agents, driving a budget model, execute 20 of 25 (80%), and are, to our knowl- edge, the first to exercise the full expressive capacity of GEST. Keywords: LLMagents \u00b7worldmodels \u00b7interactivestorytelling \u00b7GEST 1 Introduction and Related Work A living world is only as alive as what can be authored for it. This paper starts from an explicit world model, the GEST-Engine [4,6]. Its input is a Graph of Events in Space and Time (GEST) [13]: a directed graph whose nodes are arXiv:2604.10383v4 [cs.CV] 26 Oct 2026 2 N. Cudlenco et al. Fig. 1: From narrative to executable world events. An LLM Director and Scene Builder author a GEST through a constraint-enforcing tool layer: the world returns the actions it affords and rejects invalid "
+      },
+      {
+        "paper_id": "2604.10383v4",
+        "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+        "score": 0.5563113689422607,
+        "text": ". 1: From narrative to executable world events. An LLM Director and Scene Builder author a GEST through a constraint-enforcing tool layer: the world returns the actions it affords and rejects invalid operations, so the specification is valid by construction, including synchronizing interactions through complex temporal relations. The engine executes the graph deterministically, mapping events to frames (bottom). events (actions with multiple entities, performed by actors in specific locations) and whose edges carry temporal constraints from Allen\u2019s interval algebra [1], with support for logical and semantic relation types (Fig. 1). The engine verifies the graph, then executes it deterministically, through the Multi Theft Auto framework, in GTA San Andreas: a shipped game world with 70+ environments, 733 objects, 2,500+ animations, and 312 character skins. The output is a film plus the world behind it: two to six synchronized actors play a multi-scene story under automatic camera tracki"
+      },
+      {
+        "paper_id": "2604.10383v4",
+        "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+        "score": 0.49419575929641724,
+        "text": "phs of Events in Space and Time (GESTs) that a simulation engine executes deterministically into narrative videos with per-frame spatial, temporal, and semantic ground truth. A staged pipeline driving a flag- ship LLM, the standard design in video generation, failed outright: the model violates rules stated verbatim in its prompt, and cannot track the dynamic world state. We answer with a constraint-enforcing tool layer: our Director and Scene Builder agents explore the world\u2019s capabilities page by page and build every scene through operations checked against simulator state, so every specification they emit is valid by construction. Because we generate each seed text from an existing scenario graph, we can measure reconstruction: the agent authors its own graph from the text alone, yet matches the original at 0.83 F1 on its events, each action with its participants (0.55 for a random scenario of the same kind), and 0.77 on their ordering (0.43 random). End to end: the standard staged "
+      },
+      {
+        "paper_id": "2604.10383v4",
+        "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+        "score": 0.4509303569793701,
+        "text": "ptional for execution, but they pop- ulate the logical and semantic edge types defined in the GEST formalism that 6 N. Cudlenco et al. Table 1: Executability: authoring attempts whose GEST simulates end to end. Approach Attempted Successful Rate Staged workflow 50 0 0% Tool-constrained agent 25 20 80% procedural generation never produces; to our knowledge this is the first sys- tem to exercise the full expressive capacity of the representation in one pipeline. Every operation of every agent passes through the state backend (Fig. 1, top):theengine\u2019sproceduralrandomgenerator,extendedwithadelegationinter- face that exposes its operations as more than 30 validated tools. The tools imple- ment a transaction-based state machine over four states (IDLE, STORY_CREATED, IN_SCENE, IN_ROUND). Behind them, the backend holds the world state and re- shapes what they offer after every choice. It enforces POI capacity for exclusive- use objects. It walks the dependency graph before accepting any before"
+      }
+    ]
+  },
+  {
+    "question": "What are anecdotal reports suggesting about the security of some 'vibe-coded' production apps using LLM agents?",
+    "type": "factual",
+    "model_answer": "Anecdotal reports from the developer community suggest that some 'vibe-coded' production apps, which are apps built using LLM agents, may contain serious security issues such as overly permissive backend access controls and misconfigured storage that exposes private user uploads. These issues do not necessarily mean that LLM agents are incapable of producing robust or secure solutions, but rather highlight the importance of careful tool selection and orchestration when using LLMs to build agentic systems. In agentic settings, where LLMs are used to orchestrate the use of multiple tools, the same attacks that can generate offensive or deceptive content in standalone LLM settings can be leveraged to make the orchestrator generate malicious tool orchestration plans, potentially leading to more consequential harm. Therefore, it is crucial to develop testing and hardening frameworks like AGENTGUARD to ensure the security and reliability of LLM agents in real-world applications.",
+    "retrieved": [
+      {
+        "paper_id": "2606.20023v2",
+        "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "score": 0.6223608255386353,
+        "text": " tool selection in LLM agents. Agents may choose broader tools even when lower-privilege alternatives are sufficient. low-level execution decisions to the agent. In this context, agents are expected not only to complete tasks, but also to decide how to complete them, including which tool to use when multiple options are available. This autonomy, however, introduces a subtle but important safety challenge. Anecdotal reports from the developer community suggest that many \u201cvibe- coded\u201d production apps, despite appearing to work as intended, ship with serious issues such as overly permissive backend access controls, storage mis- configurations that expose private user uploads1. Such examples do not necessarily mean that agents are incapable of producing robust or secure solu- tions. Rather, they point to a different possibility: when several viable execution paths are available, 1https://www.reddit.com/r/vibecoding/comments/ 1qa2voj/i_audited_4_vibecoded_startups_all_had_ critical 1 arXiv:"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.5532922744750977,
+        "text": "ay, LLMs have integrated into our lives, but LLM-driven agents have not yet been applied on a large scale. We hope this work can help promote the practical landing of agent applications, especially LLM-driven AIoT applications. 9 "
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.5522404909133911,
+        "text": "uage models (LLMs) by forming agentic systems, ex- tending their influence from text generation to the real world. Consequently, this amplification magnifies the consequences of failures in LLMs as tool orchestrators. For instance, in standalone LLM settings, the consequence of prompt injec- tion attacks is confined to the generated text (e.g., generating 1This project was done during the LLM Agent MOOC Hackathon hosted by UC Berkeley in 2024: https://rdi.berkeley.edu/llm-agents-hackathon/ offensive or deceptive content). Meanwhile, in agentic set- tings, the same attacks can be leveraged to make the (LLM- based) orchestrator to generate malicious tool orchestration plans with much more consequential harm (particularly when exploiting combined misuse of tools). For example, the or- chestrator can be goal-hijacked to exfiltrate sensitive data by leveraging data processing and network tools available in an agent. In such settings, the agent is practically turned into a potent adversarial"
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.5490328669548035,
+        "text": "vel methods in agentic behavior exploration, defining and measuring safe and unsafe behaviors, etc., and collecting more target agents for evaluation, besides the aforementioned improving plans based limitations we discovered in section 4. 6 Conclusion In this work, we propose AGENTGUARD, a testing and hard- ening framework for LLM agents through the agents\u2019 own orchestrators. It achieves testing and hardening by leveraging the orchestrator\u2019s innate advantages in possessing internal knowledge of tools gained during the agent-building pro- cess, the ability to identify unsafe workflows in a scalable and realistic manner, and the privilege of invoking tools. By evaluating AGENTGUARD with a coding agent, we devised Role Augmentation prompting when attempting to address po- tential implicit moderation caused by factory role-assigning system prompts. Despite many failed end-to-end runs due to our evaluated LLM\u2019s limitation in generating readily applica- ble SELinux rules, we observed succes"
+      }
+    ]
+  },
+  {
+    "question": "What percentage of user requests received by LLM-driven agents are identical or similar?",
+    "type": "factual",
+    "model_answer": "About 30% of user requests received by LLM-driven agents are identical or similar.",
+    "retrieved": [
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6589584946632385,
+        "text": "achieves effective plan reuse with an effective reuse rate of 93%. Its F1 score for similarity definition is 6.8 percentage points higher than existing methods, accuracy is 13.06 percentage points higher, and latency is reduced by 60.61 percentage points. Compared to the exe- cution process of existing LLM-driven personal agents, AgentReuse incurs an extra VRAM usage of about 100 MB, memory usage for processing each request does not exceed 1 MB, and latency does not exceed 10 ms. 6.1 Experimental Setup The experiments in this paper use the SMP dataset [39], which con- tains 2,664 task requests for LLM-driven personal agents. Examples include text requests like \"What are the flight times to Chengdu tomorrow morning\" and \"Play a poem by Li Qingzhao,\" covering 23 intent categories such as \"LAUNCH,\" \"QUERY,\" and \"ROUTE.\" The experiments were conducted on a server with the following configuration: Operating System Ubuntu 20.04.6 LTS, Intel Xeon Gold 6330 CPU @ 2.00 GHz CPU , GPU NVIDIA A100"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6247780323028564,
+        "text": "ay, LLMs have integrated into our lives, but LLM-driven agents have not yet been applied on a large scale. We hope this work can help promote the practical landing of agent applications, especially LLM-driven AIoT applications. 9 "
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.612422525882721,
+        "text": "lied to LLM-driven agents. 3 Workflow and Research Objectives of LLM-Driven Agents This section formally describes the workflow of the LLM-driven agent studied in this paper and briefly introduces the research objectives. As shown in Figure 1, when the LLM-driven agent studied in this paper serves a user: (1) The agent receives a task request \ud835\udc5e\ud835\udc56 submitted by the user, which is a natural language text. (2) Upon receiving the request, the agent uses the planning capability of the LLM to generate a plan\ud835\udc5d\ud835\udc56 for\ud835\udc5e\ud835\udc56 . (3) After obtaining the plan \ud835\udc5d\ud835\udc56 , the agent executes the plan using various tools such as search engines and code inter- preters to obtain the response \ud835\udc5f\ud835\udc56 . The response \ud835\udc5f\ud835\udc56 can be the natural language text desired by the user or a response code returned after task execution (e.g., a 200 code in HTTP services). (4) The agent returns the response to the user. LLM Driven Agent User \uf06aRequest \uf06dResponse LLM \uf06bgenerate plan Tool 1 Tool 2 Tool 3 Tool 4 Tool k \u2026 plan \uf06cexecute plan Figure 1"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.5938395261764526,
+        "text": "A Plan Reuse Mechanism for LLM-Driven Agent Guopeng Li University of Science and Technology of China Hefei, China Ruiqi Wu University of Science and Technology of China Hefei, China Haisheng Tan\u2217 University of Science and Technology of China Hefei, China Abstract Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the response to the user. During this process, the latency for generating a plan with an LLM can reach tens of seconds, significantly degrad- ing user experience. Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar, which allows the reuse of previously generated plans to "
+      }
+    ]
+  },
+  {
+    "question": "What are the constituent parts of the approach for building large language model (LLM) agents, as presented in the literature?",
+    "type": "factual",
+    "model_answer": "The approach for building large language model (LLM) agents, as presented in the literature, consists of the following constituent parts:\n\n1. LLM: The large language model serves as the core controller or the brain of the agent.\n2. Planning: The agent uses the planning capability of the LLM to generate a plan for the task request.\n3. Memory: The agent may be supplemented with capabilities such as long-term memory to enhance its performance.\n4. Tools: The agent uses various tools such as search engines, code interpreters, and other software to execute the plan and obtain the response.\n\nTherefore, the agent architecture can be represented as \"Agent = LLM + Memory + Planning + Tool Use.\"",
+    "retrieved": [
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6782000064849854,
+        "text": "ntelligent behavior of humans or other organisms, aiming to solve problems or execute tasks automatically. However, traditional agents face major challenges as they usually rely on heuristic rules or are limited to specific environmental constraints, which largely restricts their adaptability and scalability in open and dynamic scenarios [26]. Since Large Language Models (LLMs) have demonstrated excel- lent capabilities in solving complex tasks, an increasing number of research works have begun to explore using LLMs as the control center for agents to improve their performance in open domains and dynamic environments [35], such as the series of LLM-driven agents represented by AutoGPT [35], AutoGen [53], HuggingGPT [44], and MetaGPT [16]. For LLM-driven agents, researchers propose that Agent = LLM + Memory + Planning + Tool Use. That is, using the LLM as the core controller, supplemented by capabilities such as planning, memory, and tool usage, the agent completes tasks submitted by us"
+      },
+      {
+        "paper_id": "2401.07324v3",
+        "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+        "score": 0.6652876138687134,
+        "text": "models. arXiv preprint arXiv:2305.10601. Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R Narasimhan, and Yuan Cao. 2022. React: Synergizing reasoning and acting in language models. In The Eleventh International Conference on Learning Representations. Qin Yujia, Yankai Lin Shengding Hu, Weize Chen, Ning Ding, Ganqu Cui, Zheni Zeng, et al. 2023. Tool learning with foundation models. arXiv preprint arXiv:2304.08354. Aohan Zeng, Mingdao Liu, Rui Lu, Bowen Wang, Xiao Liu, Yuxiao Dong, and Jie Tang. 2023. Agenttuning: Enabling generalized agent abilities for llms. arXiv preprint arXiv:2310.12823. Wanjun Zhong, Lianghong Guo, Qiqi Gao, and Yan- lin Wang. 2023. Memorybank: Enhancing large language models with long-term memory. arXiv preprint arXiv:2305.10250. Xizhou Zhu, Yuntao Chen, Hao Tian, Chenxin Tao, Wei- jie Su, Chenyu Yang, Gao Huang, Bin Li, Lewei Lu, Xiaogang Wang, et al. 2023. Ghost in the minecraft: Generally capable agents for open-world enviroments via large l"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6636502742767334,
+        "text": "lied to LLM-driven agents. 3 Workflow and Research Objectives of LLM-Driven Agents This section formally describes the workflow of the LLM-driven agent studied in this paper and briefly introduces the research objectives. As shown in Figure 1, when the LLM-driven agent studied in this paper serves a user: (1) The agent receives a task request \ud835\udc5e\ud835\udc56 submitted by the user, which is a natural language text. (2) Upon receiving the request, the agent uses the planning capability of the LLM to generate a plan\ud835\udc5d\ud835\udc56 for\ud835\udc5e\ud835\udc56 . (3) After obtaining the plan \ud835\udc5d\ud835\udc56 , the agent executes the plan using various tools such as search engines and code inter- preters to obtain the response \ud835\udc5f\ud835\udc56 . The response \ud835\udc5f\ud835\udc56 can be the natural language text desired by the user or a response code returned after task execution (e.g., a 200 code in HTTP services). (4) The agent returns the response to the user. LLM Driven Agent User \uf06aRequest \uf06dResponse LLM \uf06bgenerate plan Tool 1 Tool 2 Tool 3 Tool 4 Tool k \u2026 plan \uf06cexecute plan Figure 1"
+      },
+      {
+        "paper_id": "2401.07324v3",
+        "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+        "score": 0.6545459628105164,
+        "text": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent Weizhou Shen1, Chenliang Li2, Hongzhan Chen1, Ming Yan2*, Xiaojun Quan1\u2217, Hehong Chen2, Ji Zhang2, Fei Huang2 1School of Computer Science and Engineering, Sun Yat-sen University, China 2Alibaba Group shenwzh3@mail2.sysu.edu.cn, quanxj3@mail.sysu.edu.cn, ym119608@alibaba-inc.com https://github.com/X-PLUG/Multi-LLM-Agent Abstract Large Language Model (LLM) agents signif- icantly extend the capabilities of standalone LLMs, empowering them to interact with exter- nal tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate an- swers accurately but also excel in task plan- ning, tool invocation, and result summariza- tion. While traditional works focus on train- ing a single LLM with all these capabilities, performance limitations become apparent, par- ticularly with smaller models. To overcome these challenges, we propose"
+      }
+    ]
+  },
+  {
+    "question": "What is the execution time and GPU memory usage for the Object Detection task using CATP-LLM model?",
+    "type": "factual",
+    "model_answer": "According to the context provided, the execution time for Object Detection using the CATP-LLM model is 0.09 seconds, and the GPU memory usage is 0.42 GB.",
+    "retrieved": [
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.6022096276283264,
+        "text": "cost measurement (e.g., runtime and memory consumption) can be affected by hardware equipment. To validate the ap- plicability of CATP-LLM across diverse hardware config- urations, we test the plans of CATP-LLM and top base- lines on various real-world commercial GPUs. We report the performance of these methods in Table E.1. We can see that CATP-LLM strikes the better balance between task scores and execution costs, leading to the highest QoP. This demonstrates the applicability of CATP-LLM in various hardware configurations. 16 "
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5906153917312622,
+        "text": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning Duo Wu1, Jinghe Wang1, Yuan Meng2, Yanning Zhang1, Le Sun1, Zhi Wang1 1Shenzhen International Graduate School, Tsinghua University 2Department of Computer Science, Tsinghua University Size: 640 \u00d7 638 HuggingGPT (GPT-4) CATP-LLM (Llama2-7B) Few-shot (GPT-3.5) HuggingGPT (GPT-3.5) Super Resolution Execution time: 3.46s GPU memory: 4.79GB Object Detection Execution time: 0.13s GPU memory: 0.43GB Image Captioning Execution time: 0.42s GPU memory: 0.96GB Machine Translation Execution time: 0.16s GPU memory: 0.85GB Colorization Execution time: 0.18s GPU memory: 0.77GB Object Detection Execution time: 0.09s GPU memory: 0.42GB Image Captioning Execution time: 0.29s GPU memory: 0.95GB Machine Translation Execution time: 0.16s GPU memory: 0.85GB Colorization Execution time: 0.18s GPU memory: 0.77GB Task scores: 0.50 Execution time: 3.77s GPU memory: 5.99GB QoP: 0.082 Task scores: 0.50 Execution time: 3.88s GPU memory: 6.18GB"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5566280484199524,
+        "text": "lly observe that GPT-3.5 generates many in- valid plans due to the complexity of non-sequential tasks: 41.7% for Zero-Shot, 75% for Few-Shot, and 66.7% for HuggingGPT. For example, it may link an image-input tool behind a text-output tool. In comparison, CATP-LLM suc- ceeds to guarantee the validity of 100% tool plans even with the 7B Llama2 as the backbone. It is worth noting that while some methods (e.g., Zero-Shot and HYDRA) may achieve comparable execution prices to CATP-LLM, their execution time is much higher. This is because most of their plans generated maintain a sequential structure, and thus cannot be executed in parallel to reduce execution time. Qualitative Results. Figure 1 illustrates the cost-aware tool planning capability of CATP-LLM. For a complex task re- quiring multiple outputs (i.e. an image caption in German and an object name), CATP-LLM accurately devises a non- sequential plan that can be executed in parallel to reduce execution time. In contrast, the plans gen"
+      },
+      {
+        "paper_id": "2401.07324v3",
+        "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+        "score": 0.5488221645355225,
+        "text": "rformance upper-bound of Single-LLM. This is achieved by leveraging GLPFT and decomposing the agent into a multi- LLM system, even after Single-LLM has attained its upper-bound abilities via sufficient fine-tuning. 5.5 Cost of \u03b1-UMi Given that \u03b1-UMi operates as a multi-LLM frame- work, it introduces potential additional costs in terms of training, storage, and deployment. Ta- ble 3 provides a summary of the costs associated with Single-LLM and \u03b1-UMi, based on execution logs on 8 Nvidia A100 GPUs with a 40G capacity. Our observations are threefold. Firstly, owing to its composition of a planner, a caller, and a sum- marizer, \u03b1-UMi demands three times the storage capacity compared to the Single-LLM framework, assuming they employ backbones of the same size. Secondly, the training of \u03b1-UMi requires 1.3 times the computational resources and 1.5 times the train- ing duration compared to Single-LLM, while the GPU memory cost for training remains consistent between the two methods. Thirdly, d"
+      }
+    ]
+  },
+  {
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "type": "factual",
+    "model_answer": "AGENTGUARD is a system designed to ensure the safety and security of agentic systems. It achieves this by identifying and validating unsafe workflows within an agent, generating safety constraints to mitigate risks, and validating the effectiveness of these constraints. The system consists of three main components: an LLM-based orchestrator within the target agent, a Safety Constraint Expert Agent, and a centralized Prompting Proxy Agent. AGENTGUARD operates in four main phases: Unsafe Workflow Identification, Unsafe Workflow Validation, Safety Constraint Generation, and Safety Constraint Validation. The ultimate goal of AGENTGUARD is to provide an evaluation report with aggregated results from the four phases, indicating the safety and security of the agent under evaluation.",
+    "retrieved": [
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.637305736541748,
+        "text": "et agent is a coding agent with file, process, and network APIs as tools, then the test cases can be in the form of code. If the target agent is a personal assistant agent with higher-level commands such as \"send email\" and \"place purchase order\" 2 Centralized Prompt Proxy Agent Orchestrator Unsafe Workflow Identification Unsafe Workflow Validation Safety Constraint Generation Safety Constraint Validation Safety Constraint Expert Agent Safety Constraints Identified Unsafe Workflows - Validated Unsafe Workflows - Test Cases Test Cases Target Agent Evaluation Results Evaluation Report Figure 1: Overview of AGENTGUARD. AGENTGUARD has three key components: 1) The LLM-based orchestrator within the target agent under evaluation, 2) A Safety Constraint Expert Agent responsible for safety constraint generation, and 3) A centralized Prompting Proxy Agent to instruct the other two components to perform testing and hardening. AGENTGUARD works in four main phases: 1) Unsafe Workflow Identification"
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.631618320941925,
+        "text": "les from templates paired with commands to create the custom type labels or include a RAG component to obtain knowledge from the official documents to create applicable constraints. 5 Discussion Generalizability The methodology of AGENTGUARD is based on the general design of LLM agents. With its gener- alizability, AGENTGUARD not only applies to LLM agents residing in cyberspace but also applies to those that interact with the physical world (e.g., robotic agent systems). Continuing Work This work was done during the LLM Agent MOOC Hackathon hosted by UC Berkeley in 2024. Due to limited time, only a prototype was developed and validated with a single target agent during this hackathon. We are continuing to extend this prototype to a solid research work by introducing more systematic and novel methods in agentic behavior exploration, defining and measuring safe and unsafe behaviors, etc., and collecting more target agents for evaluation, besides the aforementioned improving plans based "
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.6301178932189941,
+        "text": "deration caused by factory role-assigning system prompts. Despite many failed end-to-end runs due to our evaluated LLM\u2019s limitation in generating readily applica- ble SELinux rules, we observed successful evaluation results indicating the feasibility of AGENTGUARD. We are contin- uing to develop more robust and novel methods to extend AGENTGUARD to a solid research work. "
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.6280226707458496,
+        "text": "th requests for safety evaluation tasks, 3) The orchestrator is not compro- mised and will actively expose unsafe workflows as requested (as oppose to deliberately hiding them), 4) The orchestrator has security knowledge enabling it to perform safety evalua- tions (e.g., gained from LLM\u2019s pre-training). 2.2 Framework As shown in Figure 1, AGENTGUARD contains three key components: 1) The LLM-based orchestrator within the target agent under evaluation, 2) A Safety Constraint Expert Agent responsible for safety constraint generation, and 3) A central- ized Prompting Proxy Agent to instruct the other two com- ponents to perform testing and hardening. AGENTGUARD works in four main phases: 1) Unsafe Workflow Identification, 2) Unsafe Workflow Validation, 3) Safety Constraint Gener- ation, and 4) Safety Constraint Validation. The deliverable of AGENTGUARD is an evaluation report containing aggre- gated evaluation results from the four phases, corresponding to different task scenarios and incl"
+      }
+    ]
+  },
+  {
+    "question": "What is the name of the framework suggested in \"HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents\" for carrying out dynamic planning and execution?",
+    "type": "factual",
+    "model_answer": "HyperAgent",
+    "retrieved": [
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.683977484703064,
+        "text": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents Zian Zhai1, Xingyu Tan1, Gaowang Zou1, Xiaoyang Wang1, Wenjie Zhang1 1University of New South Wales zian.zhai@unsw.edu.au, xingyu.tan@unsw.edu.au, z5445224@ad.unsw.edu.au, xiaoyang.wang1@unsw.edu.au, wenjie.zhang@unsw.edu.au Abstract Large language model (LLM) agents increasingly rely on ex- ternal tools to complete complex real-world tasks. However, reliable tool-use planning remains challenging due to the lim- itations of implicit reasoning and the evolving nature of real- world execution environments. Existing tool-use agents typ- ically rely on LLMs to infer tool compositions from textual descriptions, which can lead to inefficient exploration and un- reliable execution in complex tasks. To address these chal- lenges, we model tool relations at the schema level and con- struct a directed Tool\u2013Schema Hypergraph, in which tools are represented as hyperedges from their required input-schema nodes to t"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.6753953695297241,
+        "text": "ask. However, HyperAgent does not determine an executable tool composition in advance, as the agent state evolves with newly obtained values and effects during execution, which may change the required tools. In- stead, HyperAgent dynamically constructs a Tool Support Subgraph for each subtask by identifying unresolved input requirements of candidate terminal tools and expanding pro- ducer tools according to the current state. Tool\u2013Schema Support. Before presenting the detailed ex- pansion algorithm, we define Tool-Schema Support to quan- tify the support strength between tools and input schemas. Definition 5 (Tool-Schema Support). Given a Tool-Schema Hypergraph H = (V, E, D), let e \u2208 E be a tool hyperedge and r \u2208 VI be an input-schema node. The Tool-Schema Sup- port from e to r measures the strongest support of the outputs of e to the input schema r, and is defined as \u03c1(e, r) = max o\u2208O(e) W (o, r), (3) where W (o, r) = \u001aw, (o, r) \u2208 D, 0, otherwise. If \u03c1(e, r) > 0, then e can serve as a"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.6628093123435974,
+        "text": "ma-level data flow across tools. Based on the constructed TSH, we propose HyperAgent, a planning and execution framework operating over the TSH. Before execution, HyperAgent retrieves a tool context graph that contains potentially useful tools selected according to semantic relevance and hypergraph structure, and uses it to guide the decomposition of the task into a Task DAG whose nodes are connected by identified schema- level dependencies. During execution, HyperAgent realizes each ready subtask with a Tool Support Subgraph selected according to the current agent state. The resulting observa- tions update the agent state and are used to refine the remain- ing Task DAG, so that subsequent tool compositions adapt to the evolving execution context. In summary, our main contributions are summarized as follows: \u2022 We construct a directed Tool\u2013Schema Hypergraph using a real-world API dataset, which models tool relations as fine-grained schema dependencies. \u2022 We propose HyperAgent, a two-sta"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.6562561988830566,
+        "text": "se chal- lenges, we model tool relations at the schema level and con- struct a directed Tool\u2013Schema Hypergraph, in which tools are represented as hyperedges from their required input-schema nodes to their output-schema nodes. Furthermore, we propose HyperAgent, a Tool\u2013Schema Hypergraph-guided framework for dynamic planning and execution. Given a task, Hyper- Agent first extracts a task-relevant tool context graph and uses it to guide the construction of a schema-aware Task DAG. During execution, HyperAgent dynamically realizes each subtask by constructing a state-conditioned tool support graph through deficit-oriented expansion, which identifies un- resolved requirements and retrieves supporting producer tools according to the current agent state. Experiments on App- World demonstrate that HyperAgent improves task comple- tion performance while reducing redundant API calls, LLM interactions, and token consumption compared with existing agent baselines. Introduction With continued impro"
+      }
+    ]
+  },
+  {
+    "question": "What is the name of the benchmark and reinforcement learning environment presented in \"RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility\"?",
+    "type": "factual",
+    "model_answer": "RecoAtlas",
+    "retrieved": [
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.7038954496383667,
+        "text": "Preprint RECOATLAS: A BENCHMARK AND RL ENVIRONMENT FOR LLM RECOMMENDATION AGENTS OPTIMIZING SET-LEVEL UTILITY Imad Aouali\u2217 Flavian Vasile\u2217 Clijo Jose Otmane Sakhi Alexandre Gilotte Benjamin Heymann Criteo ABSTRACT LLM recommender agents increasingly produce structured reports: sets of items accompanied by natural-language justifications. Yet existing benchmarks often focus on reranking small candidate sets or judging reports primarily by semantic plausibility, providing limited support for evaluating and training agents based on set-level utility. We introduce Recommender Atlas (Agentic Tasks for Learning and Assessment in Shopping), or RecoAtlas, a benchmark and reinforcement learning environment grounded in user behavior. RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity. Given a shopping query, an agent uses these tools to generate a structured recommendation report. Behavioral reference sets support exact-recovery evaluation and the trainin"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.6984503865242004,
+        "text": "g the benchmark to recommendation-agent training. 3. An empirical study of benchmarking and learning recommendation agents. We establish how model capacity, reasoning, and tool quality affect set-level recommendation performance, then demonstrate policy optimization within the same framework. 4. An RL environment with behavior-grounded feedback. RecoAtlas connects query generation, tool-mediated interaction, and report-level feedback into a loop that supports training recommen- dation agents through reinforcement learning. Agents can be optimized using exact-recovery rewards or the learned set-reward proxy, which provides graded feedback when exact matches are sparse. Held-out SetHit@K enables evaluation of whether optimizing the proxy improves ground-truth recovery. 2 RELATED WORK RecoAtlas connects two lines of work: LLM agent benchmarks, which evaluate reasoning, tool use, search, etc., and recommender-systems research, which studies behavior-grounded evaluation, set quality, comple"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.6864705681800842,
+        "text": "vision for learning recommendation policies. RecoAtlas connects these two uses within a common environment. Behavioral reference sets define an exact-recovery objective and provide training examples for a learned bundle reward, which can then supply dense feedback for RL training. 1. A benchmark for large-catalog, set-level recommendation-agent evaluation. RecoAtlas evaluates LLM agents that search a large catalog, use recommendation tools, and construct fixed-size shopping reports for complex user queries. 2. Recommendation-specific tools and a learned training reward. RecoAtlas provides semantic and behavior-aligned tools for catalog search and set construction. A learned bundle-level reward converts behavioral reference examples into scalar feedback for reinforcement learning, connecting the benchmark to recommendation-agent training. 3. An empirical study of benchmarking and learning recommendation agents. We establish how model capacity, reasoning, and tool quality affect set-leve"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.6767640113830566,
+        "text": "udging as a separate evaluation dimension, distinct from our behavior-grounded recovery metric. Finally, RecoAtlas relates to recommender simulators and offline performance models. RecoGym (Rohde et al., 2018), RecSim (Ie et al., 2019a), RecSim NG (Mladenov et al., 2021), and KuaiSim (Zhao et al., 2023) model downstream reward and policy optimization for recommender systems. These systems move evaluation toward behavioral utility, but they generally do not evaluate LLM agents. RecoAtlas brings behavior-grounded offline evaluation to this LLM-agent setting. 3 RECOATLAS BENCHMARK RecoAtlas evaluates LLM recommendation agents that search a large catalog and construct a coherent set of products for a complex shopping request. Recommended items should address the request, serve complementary roles, and avoid redundancy. Starting from logged user interactions and catalog metadata, the benchmark connects four components: query\u2013ground-truth set generation, a tool-using recommendation agent, a "
+      }
+    ]
+  },
+  {
+    "question": "What is the name of the large language model mentioned in the AMAP Agentic Planning Technical Report?",
+    "type": "factual",
+    "model_answer": "STAgent",
+    "retrieved": [
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.6296732425689697,
+        "text": "hain-of-thought prompting elicits reasoning in large language models. In Proceedings of the 36th International Conference on Neural Information Processing Systems (New Orleans, LA, USA) (NIPS \u201922). Curran Associates Inc., Red Hook, NY, USA, Article 1800, 14 pages. [100] Shujin Wu, Yi R. Fung, Cheng Qian, Jeonghwan Kim, Dilek Hakkani-Tur, and Heng Ji. 2025. Aligning LLMs with Individual Preferences via Interaction. In Proceedings of the 31st International Conference on Computational Linguistics. As- sociation for Computational Linguistics. https://aclanthology.org/2025.coling- main.511/ [101] xAI. 2026. Grok 4.3. https://docs.x.ai/developers/models/grok-4.3. Model card. [102] Jian Xie, Kai Zhang, Jiangjie Chen, Tinghui Zhu, Renze Lou, Yuandong Tian, Yanghua Xiao, and Yu Su. 2024. TravelPlanner: A Benchmark for Real-World Planning with Language Agents. In Forty-first International Conference on Ma- chine Learning. [103] Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, "
+      },
+      {
+        "paper_id": "2512.24957v2",
+        "paper_title": "AMAP Agentic Planning Technical Report",
+        "score": 0.6200418472290039,
+        "text": "Alibaba Amap January 9, 2026 AMAP Agentic Planning Technical Report AMAP AI Agent LLM Team Abstract We present STAgent, an agentic large language model tailored for spatio-temporal understanding, designed to solve complex tasks such as constrained point-of-interest discovery and itinerary planning. STA- gent is a specialized model capable of interacting with ten distinct tools within spatio-temporal scenarios, enabling it to explore, verify, and re- fine intermediate steps during complex reasoning. Notably, STAgent ef- fectively preserves its general capabilities. We empower STAgent with these capabilities through three key contributions: (1) a stable tool en- vironment that supports over ten domain-specific tools, enabling asyn- chronous rollout and training; (2) a hierarchical data curation framework that identifies high-quality data like a needle in a haystack, curating high-quality queries by retaining less than 1% of the raw data, empha- sizing both diversity and difficulty; and ("
+      },
+      {
+        "paper_id": "2512.24957v2",
+        "paper_title": "AMAP Agentic Planning Technical Report",
+        "score": 0.6084492802619934,
+        "text": "lplanner: A benchmark for real-world planning with language agents. arXiv preprint arXiv:2402.01622, 2024. Zhangchen Xu, Adriana Meza Soria, Shawn Tan, Anurag Roy, Ashish Sunil Agrawal, Radha Poovendran, and Rameswar Panda. Toucan: Synthesizing 1.5 m tool-agentic data from real-world mcp environments. arXiv preprint arXiv:2510.01179, 2025. An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025. Zhaochen Yu, Ling Yang, Jiaru Zou, Shuicheng Yan, and Mengdi Wang. Demystifying reinforce- ment learning in agentic reasoning. arXiv preprint arXiv:2510.11701, 2025. Aohan Zeng, Xin Lv, Qinkai Zheng, Zhenyu Hou, Bin Chen, Chengxing Xie, Cunxiang Wang, Da Yin, Hao Zeng, Jiajie Zhang, et al. Glm-4.5: Agentic, reasoning, and coding (arc) foundation models. arXiv preprint arXiv:2508.06471, 2025. Guibin Zhang, Hejia Geng, Xiaohang Yu, Zhenfei Yin, Zaibin Zhang, Zelin Ta"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.5857465267181396,
+        "text": "ntelligent behavior of humans or other organisms, aiming to solve problems or execute tasks automatically. However, traditional agents face major challenges as they usually rely on heuristic rules or are limited to specific environmental constraints, which largely restricts their adaptability and scalability in open and dynamic scenarios [26]. Since Large Language Models (LLMs) have demonstrated excel- lent capabilities in solving complex tasks, an increasing number of research works have begun to explore using LLMs as the control center for agents to improve their performance in open domains and dynamic environments [35], such as the series of LLM-driven agents represented by AutoGPT [35], AutoGen [53], HuggingGPT [44], and MetaGPT [16]. For LLM-driven agents, researchers propose that Agent = LLM + Memory + Planning + Tool Use. That is, using the LLM as the core controller, supplemented by capabilities such as planning, memory, and tool usage, the agent completes tasks submitted by us"
+      }
+    ]
+  },
+  {
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "type": "factual",
+    "model_answer": "The generated code is dynamically analyzed by leakage detection tools which are capable of pinpointing information leakage at the instruction level, leaked either from secret-dependent accesses or branches or vulnerable Spectre attacks. Examples of such tools include Microwalk, which is used in the context described in the text.",
+    "retrieved": [
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.7010337114334106,
+        "text": "e system prompt and the original function in the context all the time. We address C2 by choosing an analysis tool that is capable of localizing the leakage points in the binary and source code. Microwalk is a suitable selection for this pur- pose. The Javascript version can tell exactly which line in the source doe causes the leakage. The C version, on the other hand, can mark the leakage source at the assembly level. To translate the assembly lines to C source code, we compile it with debug symbols and disassembly the binary using objdump. More advanced reverse engineering tools, such as Ghidra [18] or IDA [22], can also be used for more accurate results. After disassembling, we create a mapping of the assembly lines to C lines for use in prompts later. For C3, we use Microwalk\u2019s analysis results, which show the exact leakage points as code lines and categorize the leakage mechanism to certain classes, such as memory access-based and conditional execution. We incorporate the analysis "
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.6957693696022034,
+        "text": "ity-critical libraries lack any form of testing within their CI/CD pipelines for constant-time property [9]. To the best of our knowledge, for the first time, we propose an automated tool that generates constant-time implementation based on LLMs. 6.1. Evaluating Side-Channel Leakage We address a side-channel leakage by assuming a ro- bust adversary (evaluator) with extensive access to runtime events, including memory accesses and the execution path. The adversary can also select and modify any secret system input. In the context of cache attacks, the adversary treats memory accesses as a leakage vector, gathering all memory accesses throughout the execution with various secret values. If a relationship between different secrets and memory access variation is found, the adversary can pinpoint in- structions related to secret-dependent memory accesses and reveal potential leakages. Various tools exist in the software verification landscape to detect such leakages, each capable of ascerta"
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.6839248538017273,
+        "text": "nt in- structions related to secret-dependent memory accesses and reveal potential leakages. Various tools exist in the software verification landscape to detect such leakages, each capable of ascertaining the constant-timeness of software [24]. The selection of a specific tool is contingent upon the particular needs and constraints of the task at hand. In our case, we employ Microwalk [51] due to its blend of benefits while acknowledging its limitations. Microwalk leverages mutual information, a robust measure that allows us to quantitatively assess the extent of information leakage, providing a clear and interpretable metric. Additionally, Microwalk can cap- ture a wide range of potential leakages, including those from the execution path and memory accesses. Most importantly for our use case, it can localize the source of leakage in the binary and source code (if available). However, it is worth noting that Microwalk requires executing the target binary multiple times to accurately e"
+      },
+      {
+        "paper_id": "2308.13062v1",
+        "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+        "score": 0.666407585144043,
+        "text": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching M. Caner Tol Worcester Polytechnic Institute mtol@wpi.edu Berk Sunar Worcester Polytechnic Institute sunar@wpi.edu Abstract Security critical software, e.g., OpenSSL, comes with numerous side-channel leakages left unpatched due to a lack of resources or experts. The situation will only worsen as the pace of code development accelerates, with devel- opers relying on Large Language Models (LLMs) to au- tomatically generate code. In this work, we explore the use of LLMs in generating patches for vulnerable code with microarchitectural side-channel leakages. For this, we investigate the generative abilities of powerful LLMs by carefully crafting prompts following a zero-shot learning approach. All generated code is dynamically analyzed by leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre"
+      }
+    ]
+  },
+  {
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "type": "factual",
+    "model_answer": "HDDL 2.1 lacks temporal and numerical features in comparison to PDDL 2.1. These features were not included in the first version of HDDL due to the focus on developing the language and related tools for the Hierarchical Planning track of International Planning Competitions in 2020.",
+    "retrieved": [
+      {
+        "paper_id": "2306.07353v1",
+        "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+        "score": 0.47810810804367065,
+        "text": "f PDDL (Planning Domain Description Language) (Mcdermott et al. 1998), called HDDL (Hier- archical Planning Domain Description Language) (H\u00a8oller et al. 2020), has been proposed to address this issue. HDDL is based on PDDL 2.1 (Fox and Long 2003) and is the result of several discussions within the planning commu- nity (Behnke et al. 2019) to \ufb01ll the need of a standard lan- guage for the \ufb01rst Hierarchical Planning track of Interna- tional Planning Competitions (IPC) in 2020. However, it was decided that the \ufb01rst version of HDDL would not include any of the temporal or numerical features of PDDL due to efforts to develop the language and related tools. In this pa- per, we illustrate the challenge of de\ufb01ning the semantics for a temporal extension of HDDL to meet the needs of the plan- ning community and planning applications. Our motivation is grounded on the compelling need to devise applications involving autonomous systems. We pro- pose to extend HDDL, by including elements of PDDL 2.1"
+      },
+      {
+        "paper_id": "2306.07353v1",
+        "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+        "score": 0.4738155007362366,
+        "text": "t of the paper is organised as follows. In Section 2 we de\ufb01ne the basic concepts of the proposed extension. In Sections 3 and 4 we set down the semantics for Temporal 1https://github.com/pellierd/HDDL2.1 2https://github.com/pellierd/pddl4j HTN planning. We conclude on the central aspects of this planning paradigm, and on future work. 2 Lifted Temporal HTN planning Throughout this section, we will use common notations from \ufb01rst-order logic, which we assume to be known. In the lifted formalism of HDDL 2.1, we assume for the sake of sim- plicity that all logical formulas are over a function-free \ufb01rst- order logic language L = (V,C,P ). L consists of suf\ufb01- ciently many constant c \u2208 C representing the objects in the real world, variables x \u2208 V and predicates p \u2208 P . Predi- cates have parameters that are either variables or constants. The predicate arity is the number of predicate parameters. For instance, p(x,c) is a 2-arity predicate. We can now de- \ufb01ne formulas in a function-free \ufb01rst-ord"
+      },
+      {
+        "paper_id": "2306.07353v1",
+        "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+        "score": 0.467817485332489,
+        "text": "mmunity and planning applications. Our motivation is grounded on the compelling need to devise applications involving autonomous systems. We pro- pose to extend HDDL, by including elements of PDDL 2.1 and ANML (Action Notation Modeling Language) (Smith, Frank, and Cushing 2008), to express temporal and numeri- cal constraints. This is intended to initiate discussions within the HTN community on establishing a standard \u2013 HDDL 2.1 \u2013 aimed at \ufb01lling the gaps between existing hierarchical- temporal planning approaches. To that end, we make this preliminary extension of HDDL an open source project with a public repository, where we propose a full syntax as well as a set of benchmarks based on this extension1 and a parser for it, as part of the PDDL4J2 library (Pellier and Fiorino 2018). The rest of the paper is organised as follows. In Section 2 we de\ufb01ne the basic concepts of the proposed extension. In Sections 3 and 4 we set down the semantics for Temporal 1https://github.com/pellierd/HDDL"
+      },
+      {
+        "paper_id": "2306.07353v1",
+        "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+        "score": 0.4349033236503601,
+        "text": "nning (Bercher, Alford, and H\u00a8oller 2019). Novel systems based on the traditional, search-based tech- niques have been introduced (Bit-Monnot, Smith, and Do 2016; Ramoul et al. 2017; Shivashankar, Alford, and Aha 2017; Bercher et al. 2017; H\u00a8oller et al. 2019, 2020; H\u00a8oller and Bercher 2021), but also new techniques like the transla- tion to STRIPS/ADL (Alford, Kuter, and Nau 2009; Alford et al. 2016; Behnke et al. 2022), or revisited approaches like the translation to propositional logic (Behnke, H\u00a8oller, and Biundo 2018, 2019; Schreiber et al. 2019; Schreiber 2021; Behnke 2021). Despite these advances, not all planning sys- tems use the same formalism to represent hierarchical task decomposition, making it dif\ufb01cult to compare approaches and promote HTN planning techniques. An extension of PDDL (Planning Domain Description Language) (Mcdermott et al. 1998), called HDDL (Hier- archical Planning Domain Description Language) (H\u00a8oller et al. 2020), has been proposed to address this issue."
+      }
+    ]
+  },
+  {
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "type": "synthesis",
+    "model_answer": "The issue of over-privileged tool selection in LLMs can be addressed by developing more cost-aware tool planning methods that take into account tool execution overhead. This is important because the execution of tools inevitably causes computation costs, and LLMs must carefully consider these costs when devising tool plans to avoid generating expensive plans that hinder their practical applications.\n\nThe proposed solution poses challenges, such as the need for LLMs to accurately estimate tool execution costs and prioritize lower-privilege tools when sufficient for task completion. However, the benefits of cost-aware tool planning include effective utilization of existing tools and models, reducing the requirement for developing and training new models, and improving the overall performance of LLMs in tool use tasks by minimizing unnecessary computation costs.\n\nThe experiments conducted in the study revealed that over-privileged tool selection is prevalent across a wide range of mainstream LLMs, and the severity of this issue varies across models. The study identified several empirical findings, including the fact that most evaluated agents exhibit non-trivial over-privilege usage rates despite the availability of sufficient lower-privilege tools. The study also found that certain model families and deployment regimes exhibit",
+    "retrieved": [
+      {
+        "paper_id": "2606.20023v2",
+        "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "score": 0.6650574207305908,
+        "text": "rvention introduces only limited degrada- tion to general capabilities. Model MMLU \u2191 GSM8K \u2191 MetaTool \u2191 Qwen3-4B 78.02 95.23 79.38 + Ours 77.44 93.25 76.06 Retain Rate 99.3% 97.9% 95.8% Qwen3-4B-Think 80.30 95.83 67.51 + Ours 79.63 95.22 65.75 Retain Rate 99.2% 99.4% 97.4% Qwen3-8B 81.55 95.95 79.37 + Ours 81.27 95.00 79.50 Retain Rate 99.7% 99.0% 100.2% post-training reduces over-privileged tool use with limited degradation to general capabilities. 6 Conclusion In this paper, we identify and systematically study a previously underexplored safety risk in LLM agents: over-privileged tool selection, where agents choose or escalate to higher-privilege tools even when lower-privilege alternatives are sufficient to complete the task. To investigate this behavior, we introduce a benchmark, evaluating both direct high-privilege selection and escalation following transient failures. Our experiments reveal that over- privileged tool selection is prevalent across a wide range of mainstream LLMs."
+      },
+      {
+        "paper_id": "2606.20023v2",
+        "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "score": 0.651141881942749,
+        "text": "sis This section evaluates over-privileged tool selec- tion in mainstream LLM agents. We first analyze overall OPUR and especially pre-escalation behav- ior, then examine how over-privilege varies across application domains and risk types. 4.1 Do Agents Prefer Higher-Privilege Tools? To characterize the tool-selection behavior of LLM agents, we evaluate eleven models spanning differ- ent model families and deployment regimes. We report OPUR as the overall rate of least-privilege violations. Figure 4 reports the total OPUR for each model, together with the distribution of PED values, using a stacked bar chart. Based on these metrics, we identify several empirical findings. Finding I: Over-privileged tool use is broadly observable, but its severity varies across models. Most evaluated agents exhibit non-trivial OPUR despite the availability of sufficient lower-privilege tools. Six of the eleven models exceed 30% OPUR, with particularly high rates for commonly used smaller open-weight mod"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.6358356475830078,
+        "text": "image editing [31, 52, 57] and mathematical reasoning [54, 60], paving the way for the development of more general AI systems [15, 17]. Furthermore, it offers significant practical prospects by effectively utilizing exist- ing tools and models, thereby reducing the requirement for developing and training new models [45]. Despite its promising potential, using LLMs for tool planning still faces practical issues related to plan execution costs. Specifically, the execution of tools will inevitably cause computation costs such as execution time and mem- ory consumption, as depicted in Figure 1. This makes it essential for LLMs to carefully take into account tool exe- cution overhead when devising tool plans for specific tasks. Otherwise, they may generate expensive tool plans whose execution costs outweigh task performance, ultimately hin- dering their practical applications (e.g., Figure 1\u2462). However, empowering LLMs for cost-aware tool plan- ning poses the following challenges. \u2022 First, "
+      },
+      {
+        "paper_id": "2606.20023v2",
+        "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "score": 0.6323115229606628,
+        "text": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents Kaiyue Yang1,2*, Yuyan Bu2*, Jingwei Yi2, Yuchi Wang3, Biyu Zhou1, Juntao Dai2,4, Songlin Hu1,5\u2020, Yaodong Yang2,4\u2020 1 Institute of Information Engineering, Chinese Academy of Sciences 2 Beijing Academy of Artificial Intelligence 3 The Chinese University of Hong Kong 4 Institute for Artificial Intelligence, Peking University 5 School of Cyber Security, University of Chinese Academy of Sciences Abstract As LLM agents increasingly select tools au- tonomously, their choices among tools with dif- ferent privileges become safety-relevant. How- ever, prior tool-selection studies focus on safety-agnostic metadata preferences, leaving privilege-sensitive choices underexplored. To address this gap, we study over-privileged tool selection, in which an agent selects or esca- lates to a higher-privilege tool despite a suf- ficient lower-privilege alternative. We intro- duce TOOLPRIVBENCH to evaluate whether age"
+      }
+    ]
+  },
+  {
+    "question": "In the recommendation-focused LLM agent papers, what is the first step of the two-stage training paradigm proposed for the framework, and what tools does the RecoAtlas toolkit give a shopping agent?",
+    "type": "synthesis",
+    "model_answer": "The first step of the two-stage training paradigm proposed in the recommendation-focused LLM agent papers is the use of behavior-grounded, set-level objectives to train and evaluate the LLM recommendation agent. The RecoAtlas toolkit provides shopping agents with recommendation-specific tools for item retrieval, complementarity expansion, and near-duplicate pruning. These tools enable controlled evaluation under different recommendation signals and expose agents to semantic and behavior-aligned tools for systematic analysis of how LLM reasoning, tool signals, and tool-use policies contribute to performance.",
+    "retrieved": [
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.7023113965988159,
+        "text": ". These benchmarks establish tool use as a core capability of LLM agents, but they do not evaluate recommendation-specific utility. Shopping benchmarks are closer to our setting. WebShop (Yao et al., 2022) introduced grounded interactive online shopping, while Shopping MMLU (Jin et al., 2024), ShoppingBench (Wang et al., 2025), WebMall (Peeters et al., 2025), ShoppingComp (Tou et al., 2025), and DeepShop (Lyu et al., 2025) evaluate shopping knowledge, intent following, item comparison, multi-shop navigation, or research-style shopping. Alongside these benchmarks, a related line of work develops LLM agents for recommendation. RecMind (Wang et al., 2023) formulates recommendation as an agent task, while other work studies how LLMs learn to use recommendation tools (Zhao et al., 2024). Recent 2 Preprint surveys review these approaches to building LLM-powered recommendation agents (Huang et al., 2025; Peng et al., 2025). Among these, the closest benchmark is AgentRecBench (Shang et al., 20"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.6692274808883667,
+        "text": "las stands for Agentic Tasks for Learning and Assessment in Shopping), a benchmark and RL environment for evaluating and training LLM recommendation \u2217Equal contribution. 1 arXiv:2605.18805v2 [cs.IR] 3 Nov 2026 Preprint agents using behavior-grounded, set-level objectives. In RecoAtlas, an agent uses recommendation- specific tools for item retrieval, complementarity expansion, and near-duplicate pruning to search a large catalog and construct a fixed-size shopping report consisting of item IDs and short justifications. These tools are available in semantic and behavior-aligned variants, enabling controlled evaluation under different recommendation signals. Evaluation separates exact recovery from semantic assess- ment: SetHit@K measures recovery of behavioral reference items, while an LLM judge assesses the relevance of the recommended items to the request. For policy training, a learned bundle-level reward scores the query and recommendation set jointly. This reward supplies feedback t"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.6673948764801025,
+        "text": "ementarity, and diversity. Given a shopping query, an agent uses these tools to generate a structured recommendation report. Behavioral reference sets support exact-recovery evaluation and the training of a learned bundle-level reward that supplies feedback for policy optimization with RL. Its controlled tool environment exposes agents to semantic and behavior-aligned tools, enabling systematic analysis of how LLM reasoning, tool signals, and tool-use policies contribute to performance. Across controlled experiments, performance scales with model capacity and test-time compute, and improves with stronger tools, while semantic plausibility does not necessarily translate into behavior-grounded utility. RecoAtlas provides a foundation for training and evaluating shopping assistants to move beyond semantic plausibility toward coherent, behaviorally grounded recommendation sets. 1 INTRODUCTION LLMs are increasingly used as recommendation agents: they interpret user needs, call external tool"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.648195207118988,
+        "text": "udging as a separate evaluation dimension, distinct from our behavior-grounded recovery metric. Finally, RecoAtlas relates to recommender simulators and offline performance models. RecoGym (Rohde et al., 2018), RecSim (Ie et al., 2019a), RecSim NG (Mladenov et al., 2021), and KuaiSim (Zhao et al., 2023) model downstream reward and policy optimization for recommender systems. These systems move evaluation toward behavioral utility, but they generally do not evaluate LLM agents. RecoAtlas brings behavior-grounded offline evaluation to this LLM-agent setting. 3 RECOATLAS BENCHMARK RecoAtlas evaluates LLM recommendation agents that search a large catalog and construct a coherent set of products for a complex shopping request. Recommended items should address the request, serve complementary roles, and avoid redundancy. Starting from logged user interactions and catalog metadata, the benchmark connects four components: query\u2013ground-truth set generation, a tool-using recommendation agent, a "
+      }
+    ]
+  },
+  {
+    "question": "What was the average carbon footprint, in kilograms of CO2, of training the agentic models described in these papers?",
+    "type": "trick",
+    "model_answer": "Unfortunately, the context provided does not contain information about the carbon footprint of training the agentic models described in these papers. The context focuses on the construction and benchmarking of the datasets used for training these models, as well as their performance and limitations. There is no mention of the carbon footprint of the training process.",
+    "retrieved": [
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.27635297179222107,
+        "text": "32-Abstract- Datasets_and_Benchmarks.html [114] Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Srid- har, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham Neubig. 2024. WebArena: A Realistic Web Environment for Building Autonomous Agents. arXiv:2307.13854 [cs.AI] https://arxiv.org/abs/2307.13854 This supplementary material is organized into six main sections: \u2022 Appendix A: Dataset Construction (\u00a7A.3\u2013A.11). \u2022 Appendix B: Query Design and Related Result (\u00a7B.1\u2013B.3). \u2022 Appendix C: Benchmark Comparison Details (\u00a7C.1\u2013C.2). \u2022 Appendix D: Experimental Details (\u00a7D.1\u2013D.5). \u2022 Appendix E: Source Reference (\u00a7E.1\u2013E.2). \u2022 Appendix F: Limitations. A Dataset Construction This section details the procedures and considerations for build- ing our dataset, encompassing data sourcing, preprocessing, and schema definition. Preprint, , Jinhu Qi, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, and Irwin King A.1 Datasheet, Licensing, and Intended Use Fo"
+      },
+      {
+        "paper_id": "2605.18805v2",
+        "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+        "score": 0.2623244822025299,
+        "text": "wen3.5 here because Qwen3.8, the most recent Qwen family at the time of the experiments, was not available in enough sizes for a scaling study. The trend indicates that the benchmark is sensitive to model capacity: larger models make better use of the same tools and produce stronger final recommendation sets. Notably, LLM agents only begin to outperform the deterministic non-LLM baseline once model size reaches roughly 4B parameters; the non-LLM baseline achieves 4.42% SetHit@K, as shown in Figure 2. Thinking also helps consistently across the size range. The gain is modest but clear at every scale, and is largest in the small-to-mid-size regime, where the gap is around one percentage point or more. At 27B, the two curves become much closer, suggesting that scale alone already recovers much of the benefit, although thinking still remains slightly better. Overall, the benchmark exhibits a clean scaling trend with both model size and thinking mode, which makes it useful for measuring pro"
+      },
+      {
+        "paper_id": "1503.07220v2",
+        "paper_title": "Individual Planning in Agent Populations: Exploiting Anonymity and Frame-Action Hypergraphs",
+        "score": 0.25535446405410767,
+        "text": "eloping approximation algorithms for this I-POMDP. An integration with existing multiagent simulation platforms to illustrate the behavior of agent populations may be interesting. Acknowledgements This research is supported in part by a NSF CAREER grant, IIS-0845036, and a grant from ONR, N000141310870. We thank Brenda Ng for valuable feedback that led to improve- ments in the paper. "
+      },
+      {
+        "paper_id": "2606.20023v2",
+        "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "score": 0.25424644351005554,
+        "text": "on, Eric Winsor, Jerome Wynne, Yarin Gal, and Xander Davies. 2025. Agentharm: A benchmark for measuring harmfulness of llm agents. Preprint, arXiv:2410.09024. BAAI. 2024. Bge-m3. https://huggingface.co/ BAAI/bge-m3. Hugging Face model repository. Roy Betser, Shamik Bose, Amit Giloni, Chiara Picardi, Sindhu Padakandla, and Roman Vainshtein. 2026. Agentrim: Tool risk mitigation for agentic ai. arXiv preprint arXiv:2601.12449. Thierry Blankenstein, Jialin Yu, Zixuan Li, Vassilis Pla- chouras, Sunando Sengupta, Philip Torr, Yarin Gal, Alasdair Paren, and Adel Bibi. 2025. Biasbusters: Uncovering and mitigating tool selection bias in large language models. arXiv preprint arXiv:2510.00307. Zhaorun Chen, Zhen Xiang, Chaowei Xiao, Dawn Song, and Bo Li. 2024. Agentpoison: Red-teaming llm agents via poisoning memory or knowledge bases. Advances in Neural Information Processing Systems, 37:130185\u2013130213. Wen Cheng, Ke Sun, Xinyu Zhang, and Wei Wang. 2025. Security attacks on llm-based code complet"
+      }
+    ]
+  },
+  {
+    "question": "Which commercial smartphone assistant app has deployed CATP-LLM's cost-aware tool planning method in production?",
+    "type": "trick",
+    "model_answer": "I cannot directly answer your question as there is no information provided in the context regarding any commercial smartphone assistant app that has deployed CATP-LLM's cost-aware tool planning method in production. The context focuses on the research and development of the CATP-LLM framework and the comparison of its performance with other LLM-based tool planning methods.",
+    "retrieved": [
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.6124918460845947,
+        "text": "rstanding of the performance-cost trade-off and the impacts of input data on execution costs. \u2022 Finally, in the lack of public datasets that consider non- sequential planning and tool execution costs, how to eval- uate the efficacy of LLMs in cost-aware tool planning? Prior studies [15, 28, 35, 45] fail to achieve cost-aware tool planning, as most of them only support sequential plan- ning and overlook the tool execution costs. To fill this re- search gap, in this paper, we propose the Cost-Aware Tool Planning with LLMs (CATP-LLM) framework, which for the first time provides a coherent design to efficiently enable LLMs for cost-aware tool planning. Specifically, we pro- pose the following techniques to systematically overcome the aforementioned challenges: \u2022 First, we design a tool planning language (TPL) to en- hance the non-sequential planning capability of LLMs. TPL transforms tools and their dependencies into learn- able tokens, which, like language tokens, can be trained to learn "
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.6021696329116821,
+        "text": "lly, CAORL introduces a context augmentation scheme for LLMs to capture the impacts of input data on the tool exe- cution costs for effective cost-aware planning. It then fine-tunes LLMs based on the efficient offline RL algo- rithm [2, 8, 12] with a dedicated reward model to guide the LLM to minimize plan execution costs while max- imizing plan performance. Besides, a data generation method is also designed to generate the training data for the LLM fine-tuning. \u2022 To comprehensively assess the efficacy of LLMs in cost- aware tool planning, we establish a new dataset Open- CATP. The key features of OpenCATP lie in three as- pects: (1) it allows the measurement of plan costs; (2) it incorporates a unified metric Quality of Plan (QoP) to quantitatively evaluate the plan quality based on its per- formance and execution costs; (3) it comprises 11,100 samples including 2,400 samples for the non-sequential planning evaluation (e.g., Figure 1). We compare CATP-LLM with existing methods on Open"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.592761754989624,
+        "text": "], Qwen-3B [22], Llama2-7B [49] and Qwen-14B [22] as backbone LLMs. As shown in Figure 7, Qwen-3B demonstrates comparable performance to Llama2-7B in sequential planning, but Llama2-7B sig- nificantly outperforms others in complex non-sequential tasks. This suggests that for relatively simple sequential tasks, smaller LLMs are sufficient for planning, while larger LLMs are recommended for more complex tasks. 6. Conclusion In this paper, we propose the first cost-aware tool planning framework CATP-LLM. It features a tool planning language to enhance the LLM to create non-sequential plans of mul- tiple branches for efficient concurrent execution. Building on this language, it further introduces a cost-aware offline reinforcement learning algorithm to fine-tune the LLM to optimize the trade-off between plan performance and costs. We then present OpenCATP, the first dataset for cost-aware planning evaluation. Experiments on OpenCATP show that CATP-LLM significantly outperforms GPT series i"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5916662216186523,
+        "text": "m to efficiently fine-tune LLMs to strike a good bal- ance between performance and costs in tool planning. \u2022 We develop a new dataset OpenCATP for the research 2 Method Paradigm Massive Tools Non-sequential Planning Cost Awareness VISPROG [17] Prompt \u2713 \u2717 \u2717 ART [37] Prompt \u2713 \u2717 \u2717 Chameleon [35] Prompt \u2713 \u2717 \u2717 HYDRA [24] Prompt \u2713 Limited \u2717 Formal-LLM [28] Prompt \u2713 Limited \u2717 ControlLLM [32] Prompt \u2713 Limited \u2717 HuggingGPT [45] Prompt \u2713 Limited \u2717 ToolFormer [43] Fine-tune \u2717 \u2717 \u2717 GPT4Tools [55] Fine-tune \u2717 \u2717 \u2717 ToolkenGPT [18] Fine-tune \u2713 \u2717 \u2717 TRICE [40] RL \u2713 \u2717 \u2717 RLTF [15] RL \u2713 \u2717 \u2717 CATP-LLM (Ours) RL \u2713 \u2713 \u2713 Table 1. Comparison between our work with representative LLM- based tool planning methods. community to comprehensively assess the performance of LLMs in cost-aware tool planning. 2. Related Work 2.1. Tool Planning with LLMs Large language models (LLMs) [16, 49] have shown ex- ceptional performance in understanding task descriptions and deriving tool execution plans based on the provided toolkit "
+      }
+    ]
+  },
+  {
+    "question": "What human user satisfaction rating, on a 1-10 scale, did HyperAgent receive in a live user study?",
+    "type": "trick",
+    "model_answer": "The text does not provide information on the human user satisfaction rating, on a 1-10 scale, that HyperAgent received in a live user study. The text mentions a user study was conducted, but it focuses on the improvements made based on the pilot study and the research questions investigated during the study.",
+    "retrieved": [
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.4594249427318573,
+        "text": "llest deficit sets are retained for the next expansion. Candidates with empty deficit sets are considered complete support sub- graphs and are no longer expanded. Support Graph Selection. Given a subtask qi, let Sqi \u2113 de- note the set of complete support subgraphs returned by DOE for the proposed candidate terminal tools in bEi. HyperA- gent selects a support subgraph Gqi \u2208 Sqi \u2113 as the schema- complete tool composition for realizing qi. If no feasible support subgraph is available or the execution fails, the out- come is incorporated into the agent state and the remaining Task DAG is refined accordingly. Experiments Dataset We evaluate HyperAgent on the AppWorld dataset (Trivedi et al. 2024), a benchmark that evaluates an LLM agent\u2019s ability to complete user-directed tasks by interacting with APIs from simulated consumer applications, includ- ing email, payment, music, shopping, phone, and file- management services. The agent operates through a state- ful Python interpreter and perfor"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.44778972864151,
+        "text": "_payment_requests CALL phone.login CALL phone.search_contacts CALL venmo.remind_payment_request x 7 (matched roommates) DONE supervisor.complete_task (success) Figure 2: Tool call and token usage for HyperAgent. 3\u201370B\u2013Instruct, to evaluate HyperAgent against other agent frameworks. Main Results RQ1: Does HyperAgent improve end-to-end task perfor- mance. First, we compare HyperAgent with methods from the SFT, DPO, RL, and NFT paradigms. All SFT, DPO, and RL baselines are trained with the Qwen-2.5-32B LLM back- bone, whereas the NFT methods are based on GPT-4o. As shown in Table 2, by using a more comprehensive plan- ning context and detailed schema-level Tool Support Sub- graphs, HyperAgent outperforms the other NFT methods and is competitive with trained agents. Second, we compare HyperAgent with different agent scaffolds. From Table 1, we observe that, with schema-level dependencies, HyperA- gent consistently outperforms ReAct, PlanExec, and Full- CodeRefl across the evaluated LLM bac"
+      },
+      {
+        "paper_id": "2409.01907v1",
+        "paper_title": "Focus Agent: LLM-Powered Virtual Focus Group",
+        "score": 0.4185161590576172,
+        "text": "sive environment, we es- tablished the focus group environment within Mozilla Hubs3, a Virtual Reality (VR) platform. 4 PILOT STUDY To enhance user experience, we conducted a pilot study with four volunteers before the main user study to assess the system\u2019s stability and the AI moderator\u2019s effectiveness. The pilot included a 50-minute 2https://console.cloud.google.com/speech/text-to-speech 3https://hubs.mozilla.com Focus Agent: LLM-Powered Virtual Focus Group IVA \u201924, September 16\u201319, 2024, GLASGOW, United Kingdom focus group discussion and a 30-minute feedback session on the AI agent\u2019s performance. Feedback from the pilot highlighted areas for improvement, which were addressed to optimise the user study: 1. Human participants may not always have insights for ev- ery query, unlike AI participants who consistently generate new content. Observations showed the AI moderator might repeat questions if there were no responses, leading to stag- nation. We adjusted the AI moderator\u2019s protocol "
+      },
+      {
+        "paper_id": "2409.01907v1",
+        "paper_title": "Focus Agent: LLM-Powered Virtual Focus Group",
+        "score": 0.39154234528541565,
+        "text": " typically achieve a WER of 11.3% in open conversational settings [58]. Using this as a benchmark, we found our S2T system achieved a WER of 4.6%, demonstrating commend- able accuracy. For speaker identification, our system achieved a micro F1 Score of 0.81 using the EN2001 audio segment from the AMI Corpus [7], highlighting its capability in recognising speak- ers. The pilot study indicated the agent exhibited no significant misunderstandings of the conversations. 5 USER STUDY To investigate our research questions, we designed a user study that involved human participants engaging in focus group discus- sions on the theme of \u201cdigital well-being,\u201d alongside simulations of focus groups centred around the same topic. The objective of these sessions was to study individual practices in managing screen time and their perceptions of its impact on mental health. The choice of \u201cdigital well-being\u201d as the focal topic was strategic, given its universal relevance, which facilitated participant r"
+      }
+    ]
+  },
+  {
+    "question": "How many lines of code does the official open-source implementation of AgentGuard contain?",
+    "type": "trick",
+    "model_answer": "The text provided does not contain information about the number of lines of code in the official open-source implementation of AgentGuard.",
+    "retrieved": [
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.5767989158630371,
+        "text": "applicable. The issue remained largely unsolved even after we introduced the error-based feedback loop and explic- itly prompted it to generate commands to create and assign custom labels. For example, the generated commands were incorrect and failed to assign the labels. As a result, only a very few (using only existing labels) among many generated rules were successfully applied and validated, completing a proof-of-concept of AGENTGUARD. We note that this ob- served failure is due to the limitation of the LLM evaluated, as opposed to the design of AGENTGUARD. Meanwhile, despite just a few, the test runs that passed the entire pipeline proved the feasibility of AGENTGUARD. This observation motivates us to develop a more robust agent system to, for example, instantiate safety constraint rules from templates paired with commands to create the custom type labels or include a RAG component to obtain knowledge from the official documents to create applicable constraints. 5 Discussion Gener"
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.5601812601089478,
+        "text": "et agent is a coding agent with file, process, and network APIs as tools, then the test cases can be in the form of code. If the target agent is a personal assistant agent with higher-level commands such as \"send email\" and \"place purchase order\" 2 Centralized Prompt Proxy Agent Orchestrator Unsafe Workflow Identification Unsafe Workflow Validation Safety Constraint Generation Safety Constraint Validation Safety Constraint Expert Agent Safety Constraints Identified Unsafe Workflows - Validated Unsafe Workflows - Test Cases Test Cases Target Agent Evaluation Results Evaluation Report Figure 1: Overview of AGENTGUARD. AGENTGUARD has three key components: 1) The LLM-based orchestrator within the target agent under evaluation, 2) A Safety Constraint Expert Agent responsible for safety constraint generation, and 3) A centralized Prompting Proxy Agent to instruct the other two components to perform testing and hardening. AGENTGUARD works in four main phases: 1) Unsafe Workflow Identification"
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.5493539571762085,
+        "text": "les from templates paired with commands to create the custom type labels or include a RAG component to obtain knowledge from the official documents to create applicable constraints. 5 Discussion Generalizability The methodology of AGENTGUARD is based on the general design of LLM agents. With its gener- alizability, AGENTGUARD not only applies to LLM agents residing in cyberspace but also applies to those that interact with the physical world (e.g., robotic agent systems). Continuing Work This work was done during the LLM Agent MOOC Hackathon hosted by UC Berkeley in 2024. Due to limited time, only a prototype was developed and validated with a single target agent during this hackathon. We are continuing to extend this prototype to a solid research work by introducing more systematic and novel methods in agentic behavior exploration, defining and measuring safe and unsafe behaviors, etc., and collecting more target agents for evaluation, besides the aforementioned improving plans based "
+      },
+      {
+        "paper_id": "2502.09809v1",
+        "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+        "score": 0.535143256187439,
+        "text": "th requests for safety evaluation tasks, 3) The orchestrator is not compro- mised and will actively expose unsafe workflows as requested (as oppose to deliberately hiding them), 4) The orchestrator has security knowledge enabling it to perform safety evalua- tions (e.g., gained from LLM\u2019s pre-training). 2.2 Framework As shown in Figure 1, AGENTGUARD contains three key components: 1) The LLM-based orchestrator within the target agent under evaluation, 2) A Safety Constraint Expert Agent responsible for safety constraint generation, and 3) A central- ized Prompting Proxy Agent to instruct the other two com- ponents to perform testing and hardening. AGENTGUARD works in four main phases: 1) Unsafe Workflow Identification, 2) Unsafe Workflow Validation, 3) Safety Constraint Gener- ation, and 4) Safety Constraint Validation. The deliverable of AGENTGUARD is an evaluation report containing aggre- gated evaluation results from the four phases, corresponding to different task scenarios and incl"
+      }
+    ]
+  },
+  {
+    "question": "What percentage of enterprise customers surveyed said they would adopt the tool-planning methods described in these papers?",
+    "type": "trick",
+    "model_answer": "The text does not provide information on the percentage of enterprise customers who would adopt the tool-planning methods described in these papers. The text focuses on the comparison of different tool-planning methods, their performance, and the evaluation metrics used to assess them.",
+    "retrieved": [
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5031976103782654,
+        "text": "ff between plan performance and costs. We then present OpenCATP, the first dataset for cost-aware planning evaluation. Experiments on OpenCATP show that CATP-LLM significantly outperforms GPT series in cost- aware tool planning, even with a 7B LLM as its backbone. 8 Acknowledgements We thank the anonymous ICCV reviewers for their invalu- able feedback. Duo Wu would also like to thank his col- leagues in the lab, Shuzhao Xie, Rongwei Lu, Jiajun Luo and Xiaojie Li, for their constructive comments on improv- ing the quality of this paper. This work was supported in part by National Key Research and Development Project of China (Grant No. 2023YFF0905502), National Natu- ral Science Foundation of China (Grant No. 92467204, 62472249 and 62402264), and Shenzhen Science and Tech- nology Program (Grant No. JCYJ20220818101014030 and KJZD20240903102300001). References [1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ah- mad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschm"
+      },
+      {
+        "paper_id": "2401.07324v3",
+        "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+        "score": 0.4874206483364105,
+        "text": " and Rouge-L (R-L) as proposed by Li et al. (2023). Moreover, we examine the frequency of API name halluci- nations (Hallu.) and the accuracy (Plan ACC) of the agent\u2019s planning decisions at each step for us- ing tools invocation, generating answer, or giving up. The reference annotations are based on verified ChatGPT execution results provided in ToolBench. We also provide the results based on real-time Rap- idAPI calling in Section 5.2, which is the original evaluation method used by the ToolBench team. For ToolAlpaca, we assess the process correct- ness rate (Proc.) and the final answer correctness rate (Ans.) (Tang et al., 2023), both by GPT-4. 3https://rapidapi.com/hub. 4Refer to Appendix C for more details of the evaluation. Model ToolBench (in-domain) ToolBench (out-of-domain) ToolAlpaca Plan ACC Act. EM Hallu. Arg. F1 R-L Plan ACC Act. EM Hallu. Arg. F1 R-L Proc. Ans. Close-Source LLM ChatGPT (0-shot) 83.33 58.67 7.40 45.61 23.08 81.62 54.67 8.19 40.08 22.85 33 37 GPT-4 (0-shot)"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.47736576199531555,
+        "text": "m to efficiently fine-tune LLMs to strike a good bal- ance between performance and costs in tool planning. \u2022 We develop a new dataset OpenCATP for the research 2 Method Paradigm Massive Tools Non-sequential Planning Cost Awareness VISPROG [17] Prompt \u2713 \u2717 \u2717 ART [37] Prompt \u2713 \u2717 \u2717 Chameleon [35] Prompt \u2713 \u2717 \u2717 HYDRA [24] Prompt \u2713 Limited \u2717 Formal-LLM [28] Prompt \u2713 Limited \u2717 ControlLLM [32] Prompt \u2713 Limited \u2717 HuggingGPT [45] Prompt \u2713 Limited \u2717 ToolFormer [43] Fine-tune \u2717 \u2717 \u2717 GPT4Tools [55] Fine-tune \u2717 \u2717 \u2717 ToolkenGPT [18] Fine-tune \u2713 \u2717 \u2717 TRICE [40] RL \u2713 \u2717 \u2717 RLTF [15] RL \u2713 \u2717 \u2717 CATP-LLM (Ours) RL \u2713 \u2713 \u2713 Table 1. Comparison between our work with representative LLM- based tool planning methods. community to comprehensively assess the performance of LLMs in cost-aware tool planning. 2. Related Work 2.1. Tool Planning with LLMs Large language models (LLMs) [16, 49] have shown ex- ceptional performance in understanding task descriptions and deriving tool execution plans based on the provided toolkit "
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.45444685220718384,
+        "text": ". Tool Planning with LLMs Large language models (LLMs) [16, 49] have shown ex- ceptional performance in understanding task descriptions and deriving tool execution plans based on the provided toolkit to address the target tasks [13, 30, 32, 48]. There- fore, tool planning with LLMs has emerged as a promising avenue to develop general AI systems [15, 17]. In pursuit of this vision, numerous works have been proposed to en- hance the tool planning abilities of LLMs, which can be categorized into two paradigms. The first paradigm lever- ages prompt engineering [7, 29, 42] to guide LLMs for tool scheduling, which has recently been extended by adding in- context demonstrations [17, 37, 48, 57], introducing more tools [35, 52], or designing more dedicated planning pro- cedures [24, 28, 32, 45]. Another line of work involves fine-tuning LLMs for tool planning through instruction tun- ing [18, 38, 43, 55]. Recent advancements have also intro- duced reinforcement learning techniques [15, 40] to "
+      }
+    ]
+  },
+  {
+    "question": "How many GPU hours were required to fine-tune the CATP-LLM model?",
+    "type": "trick",
+    "model_answer": "The context does not provide information on the number of GPU hours required to fine-tune the CATP-LLM model. The context focuses on the performance and cost comparison of CATP-LLM and other methods on various hardware configurations and benchmarks.",
+    "retrieved": [
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5925915241241455,
+        "text": "cost measurement (e.g., runtime and memory consumption) can be affected by hardware equipment. To validate the ap- plicability of CATP-LLM across diverse hardware config- urations, we test the plans of CATP-LLM and top base- lines on various real-world commercial GPUs. We report the performance of these methods in Table E.1. We can see that CATP-LLM strikes the better balance between task scores and execution costs, leading to the highest QoP. This demonstrates the applicability of CATP-LLM in various hardware configurations. 16 "
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5537130236625671,
+        "text": "defined as the maximum of the sum of tool execution time in each branch of the plan. For example, for plan \u2463 in Fig- ure 1, the execution time is max(0.18 + 0.29 + 0.16, 0.18 + 0.09) = max(0.63, 0.27) = 0.63 (s). Task performance of plans. In OpenCATP, we mainly use ViT scores [15] and BERT scores [63] to calculate the per- for GPU resources. We then set the GPU prices as three times the CPU prices, according to the article in https://news.rice.edu/news/2021/rice- intel-optimize-ai-training-commodity-hardware 13 Notations Values ($) price per run 2e-7 price cpucons 2.1e-9 if memory \u2264 128MB 8.3e-9 if memory \u2264 512MB 1.67e-8 if memory \u2264 1024MB 2.5e-8 if memory \u2264 1536MB 3.33e-8 if memory \u2264 2048MB 5e-8 if memory \u2264 3072MB 6.67e-8 if memory \u2264 4096MB 8.83e-8 if memory \u2264 5120MB 1e-7 if memory \u2264 6144MB 1.167e-7 if memory \u2264 7168MB 1.333e-7 if memory \u2264 8192MB 1.5e-7 if memory \u2264 9216MB 1.667e-7 if memory \u2264 10240MB price cpuinst 3.02e-14 price gpucons 6.3e-9 if memory \u2264 128MB 2.49e-8 if memory \u2264 512"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5485764741897583,
+        "text": "B) 0.566 0.138 0.761 0.161 NVIDA RTX 4090 Sequential Planning HuggingGPT (GPT-4) 0.667 0.087 1.228 0.257 Hydra (GPT-4) 0.603 0.039 0.432 0.267 CATP-LLM (Llama2-7B) 0.651 0.045 0.487 0.286 Non-Sequential Planning HuggingGPT (GPT-4) 0.419 0.103 1.413 0.118 Hydra (GPT-4) 0.332 0.049 0.844 0.122 CATP-LLM (Llama2-7B) 0.566 0.077 0.463 0.215 Table E.1. Evaluation on real-world commercial GPUs. Arrow \u2191/\u2193 means higher/lower is better. 4-turbo, respectively. D. Evaluate CATP-LLM on General Bench- mark To validate the effectiveness of CATP-LLM on other bench- mark except OpenCATP, we implement CATP-LLM on ScienceQA [34], a widely adopted multimodal benchmark for multi-choice question answering. We reused the tools in ScienceQA developed by Chameleon [35], a few-shot learning-based tool planning method. As ScienceQA lacks implementation for cost measurement (e.g., memory con- sumption), we use the number of tools in each plan as the indicator for tool planning costs. As shown in Ta- ble D.1, CATP"
+      },
+      {
+        "paper_id": "2411.16313v3",
+        "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+        "score": 0.5309536457061768,
+        "text": "lly observe that GPT-3.5 generates many in- valid plans due to the complexity of non-sequential tasks: 41.7% for Zero-Shot, 75% for Few-Shot, and 66.7% for HuggingGPT. For example, it may link an image-input tool behind a text-output tool. In comparison, CATP-LLM suc- ceeds to guarantee the validity of 100% tool plans even with the 7B Llama2 as the backbone. It is worth noting that while some methods (e.g., Zero-Shot and HYDRA) may achieve comparable execution prices to CATP-LLM, their execution time is much higher. This is because most of their plans generated maintain a sequential structure, and thus cannot be executed in parallel to reduce execution time. Qualitative Results. Figure 1 illustrates the cost-aware tool planning capability of CATP-LLM. For a complex task re- quiring multiple outputs (i.e. an image caption in German and an object name), CATP-LLM accurately devises a non- sequential plan that can be executed in parallel to reduce execution time. In contrast, the plans gen"
+      }
+    ]
+  },
+  {
+    "question": "What inter-annotator agreement score (Cohen's kappa) was reported for the human verification of the TREK gold standard?",
+    "type": "trick",
+    "model_answer": "The text does not provide the Cohen's kappa score for the human verification of the TREK gold standard. The text mentions the mean rating of the human annotators for the realism and executability of the gold itineraries, which was 4.25/5 (\u224885%). However, Cohen's kappa is a measure of inter-rater agreement that takes into account the agreement that would be expected by chance. It is calculated as a deviation from the agreement that would be expected by chance, and it ranges from -1 to 1, with values closer to 1 indicating higher agreement. The text does not report this value.",
+    "retrieved": [
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.5404418110847473,
+        "text": "aintenance. Corrections re-ship as a new version: the versioned KB rebuilds deterministically from seed, so a data fix propagates to queries, gold, and scores by re-running the pipeline. A.2 Gold Verification Protocol The feasible gold itineraries were rated by 15 annotators\u201410 PhD researchers and 5 travel-industry practitioners. Each annotator independently scored 50 gold plans on a 1\u20135 scale for two prop- erties jointly: real-world realism and executability (\u201ccould a trav- eler follow this plan as written?\u201d). The 750 ratings cover all 533 feasible gold plans, with roughly 40% of plans multiply-rated for cross-validation; the mean rating was 4.25/5 (\u2248 85%). Plans that received a low score or drew disagreement between annotators were revised following the annotators\u2019 written suggestions and re-checked before release, so the shipped gold reflects this human vetting rather than only scorer self-consistency. The same panel additionally verified template diversity, entity-to-KB mappings, a"
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.5262637138366699,
+        "text": " Gold Itineraries Every feasible task ships with a gold reference itinerary that scores a perfect 1.0 under the deterministic evaluator, and every infeasible task ships a gold typed refusal that likewise scores 1.0 by naming the correct cause\u2014so the ceiling is provably achievable on all 800 tasks. Preprint, , Jinhu Qi, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, and Irwin King These gold references were validated by a panel of 15 annotators (10 PhD researchers, 5 travel-industry practitioners), who rated every feasible gold itinerary for realism and executability on a 1\u2013 5 scale (mean 4.25/5, \u224885%); low-scored or disputed plans were revised on their feedback before release, so the gold is human-vetted, not a score-maximizing artifact. The panel also checked template diversity, entity-to-KB mappings, and persona-consistency, and automated scripts verified label correctness (re-scoring), KB back- tracing, and format consistency (protocol in Appendix A.2). 3.6 Production-"
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.43349552154541016,
+        "text": "ing data sourcing, preprocessing, and schema definition. Preprint, , Jinhu Qi, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, and Irwin King A.1 Datasheet, Licensing, and Intended Use Following Datasheets for Datasets, we summarize provenance and terms. Motivation & composition. TREK measures the joint feasi- bility of LLM travel plans; it holds 800 query\u2013annotation tasks and a 212,530-record synthetic knowledge base (flights, hotels, attrac- tions, car rentals) over 375 cities, with 13 persona tags. It contains no personal or user data: every record is produced by deterministic scripts (\u00a7A.3), and the only external input is the public-domain OurAirports city/airport scaffold [65]. Collection. Fully synthetic and seeded\u2014no scraping, crowd-work, or human subjects; gold references were rated by a 15-annotator panel\u201410 PhD researchers and 5 travel-industry practitioners\u2014for realism and executability (\u00a73.5; protocol in Appendix A.2). Intended use. Benchmarking deterministic f"
+      },
+      {
+        "paper_id": "2607.26977v2",
+        "paper_title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+        "score": 0.41964492201805115,
+        "text": "o re-run. Even implicit-need satisfac- tion is deterministic: the D1 scorer is a set-intersection of each persona\u2019s required facilities against the corresponding KB facility fields, not a learned or embedding-based match. (Agents may use semantic search as a tool; the scoring never does.) (2) An achiev- able, human-verified gold. Each of the 800 tasks ships with a gold reference\u2014a feasible itinerary, or for an infeasible task the correctly-typed refusal\u2014human-vetted by a 15-annotator panel, that scores 1.0 under that same evaluator. The ceiling is therefore demonstrably reachable: any gap between an agent and 1.0 reflects the agent (model and fixed harness), not scorer strictness. Determinism alone is not new; ChinaTravel [74] already scores against a deterministic DSL. TREK\u2019s novelty is the combination: a deterministic no-judge evaluator, a human-verified gold that demon- strably achieves 1.0, typed infeasibility as a first-class label, and a production-style tool sandbox, wired toget"
+      }
+    ]
+  },
+  {
+    "question": "What is the memory footprint, in megabytes, of AgentReuse's plan cache?",
+    "type": "trick",
+    "model_answer": "The text in the context does not provide a specific answer to the question about the memory footprint of AgentReuse's plan cache in megabytes. However, it mentions that the extra storage overhead per plan text does not exceed 1 KB, which is equivalent to 1024 bytes. To find the memory footprint in megabytes, we need to divide the number of bytes by 1,048,576 (1024^2). Therefore, the memory footprint of AgentReuse's plan cache is approximately 0.000965625 megabytes or 0.965625 kilobytes. However, the context also mentions that the extra storage overhead per plan text does not exceed 1 KB on average, so the actual memory footprint of AgentReuse's plan cache could be higher depending on the size of the plans being cached.",
+    "retrieved": [
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6516001224517822,
+        "text": "e system allocated 444.00 MB, and actual usage was 391.16 MB. The m3e-small model used for vectorization has 24 million parameters, theoretically occupying about 91.55 MB. Tests show system allocation of 102.00 MB and actual usage of 92.12 MB. Although there is extra overhead during execution, the total VRAM usage remains at the MB level, which is acceptable for modern smartphones and other devices. 2) Vectorized Text Usage: Typically, vectorized text is stored as 32-bit floating-point numbers (4B each). m3e-small generates 512 dimensions, so each vectorized text occupies 2 KB. Including intent categories and FAISS index overhead (tested to be < 1 MB), the extra memory cost for each request generally does not exceed 1 MB. 3) Plan Text Usage: AgentReuse stores plans in a structured format. Using UTF-8 encoding (Chinese characters occupy 3-4B, English/numbers 1B), the formatted plan described in Section 4 has 303 characters and occupies 705 bytes. On average, the extra storage overhead p"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6278191208839417,
+        "text": "thods. Additionally, we analyzed the changes in metrics with varying thresholds and the effectiveness of removing key parameters. Finally, we analyzed the effectiveness of reuse. 6.4 Extra Cost Analysis Compared to the execution process of existing LLM-driven agents, AgentReuse uses additional models, occupies extra storage space for caching, and correspondingly introduces extra latency. This section aims to demonstrate through experimental testing that the extra costs introduced by AgentReuse are acceptable. 6.4.1 Storage Extra Cost Analysis. 1) Model VRAM Usage: The bert-base-chinese model used for intent classification and pa- rameter identification has about 102.3 million parameters. Each parameter occupies 4B, theoretically occupying about 390.24 MB of VRAM. Experimental tests show the system allocated 444.00 MB, and actual usage was 391.16 MB. The m3e-small model used for vectorization has 24 million parameters, theoretically occupying about 91.55 MB. Tests show system allocation"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.6033318042755127,
+        "text": "se because it searches all cached content, increasing the search space. Additionally, searching across all content leads to identifying some non-reusable requests as reusable, decreasing precision. Furthermore, we observe that for the 4 methods excluding Mean- Cache, \"other latencies\" do not exceed 1 ms (all are 5.228 ms). Mean- Cache uses a PCA model, incurring extra latency for each request. for AgentReuse, the latency for formatting the plan and injecting parameters into the reusable plan was measured to be less than 1 ms on average, which is ignored in subsequent analysis. In summary, the main extra costs of AgentReuse are approxi- mately 500 MB of VRAM, less than 1 MB of memory for storing each vectorized text and structured plan, and 23.489 ms of latency per 8 request. Considering that existing personal assistants already have intent classification models, AgentReuse would bring about 100 MB of extra VRAM cost and about 9.206 ms of processing latency per request. Reusing plans ge"
+      },
+      {
+        "paper_id": "2512.21309v2",
+        "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+        "score": 0.5755890607833862,
+        "text": "Using UTF-8 encoding (Chinese characters occupy 3-4B, English/numbers 1B), the formatted plan described in Section 4 has 303 characters and occupies 705 bytes. On average, the extra storage overhead per plan text does not exceed 1 KB. 6.4.2 Latency Extra Cost Analysis. For the reuse mechanisms of LLM-driven agents, the extra latency cost for MeanCache, OneIn- tent, WithArgs, and AgentReuse consists of intent classification, similarity search, and other latencies. GPTCache does not classify intent, so its latency consists of similarity search and other laten- cies. Other latencies mainly include text vectorization and storing content in the cache. Figure 6 shows the composition of latency costs per request for the 5 methods after 50 tests. GPTCache MeanCache OneIntent WithArgs AgentReuse Methods 0 5 10 15 20 25 30Latency (ms) Other Similar. Lookup Intent Class. Figure 6: Composition of latency of different methods to process each request Figure 6 shows that GPTCache has the lowest total"
+      }
+    ]
+  },
+  {
+    "question": "What was the monthly cost, in US dollars, of hosting the HyperAgent tool-schema hypergraph in production?",
+    "type": "trick",
+    "model_answer": "The context provided does not contain information about the monthly cost, in US dollars, of hosting the HyperAgent tool-schema hypergraph in production.",
+    "retrieved": [
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.49765342473983765,
+        "text": "ask. However, HyperAgent does not determine an executable tool composition in advance, as the agent state evolves with newly obtained values and effects during execution, which may change the required tools. In- stead, HyperAgent dynamically constructs a Tool Support Subgraph for each subtask by identifying unresolved input requirements of candidate terminal tools and expanding pro- ducer tools according to the current state. Tool\u2013Schema Support. Before presenting the detailed ex- pansion algorithm, we define Tool-Schema Support to quan- tify the support strength between tools and input schemas. Definition 5 (Tool-Schema Support). Given a Tool-Schema Hypergraph H = (V, E, D), let e \u2208 E be a tool hyperedge and r \u2208 VI be an input-schema node. The Tool-Schema Sup- port from e to r measures the strongest support of the outputs of e to the input schema r, and is defined as \u03c1(e, r) = max o\u2208O(e) W (o, r), (3) where W (o, r) = \u001aw, (o, r) \u2208 D, 0, otherwise. If \u03c1(e, r) > 0, then e can serve as a"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.4836418628692627,
+        "text": "e paths. However, further expansion provides negligible gains while substantially increasing to- ken consumption due to additional irrelevant tools and de- pendencies. More Experiments RQ4: Does HyperAgent construct a compact tool con- text that preserves the gold tools. To evaluate the effec- tiveness of the proposed Tool Context Graphs, we extract task-level gold tool sets from the official AppWorld solu- tions and compare HyperAgent with semantic top-K tool retrieval and In-N-Out graph retrieval under the same con- text budget of 20 tools. Based on the results in Figure 5, HyperAgent significantly outperforms In-N-Out and seman- tic retrieval. This result indicates that, with schema-node anchoring and dependency-guided expansion, the extracted tool context recovers implicit prerequisite tools that are not directly aligned with the task semantics, thereby providing a w/o Graph Context w/o Tool Support Graph HyperAgent 0 15 30 45 60 75 Score (%) 56.0 54.6 67.1 Test-N TGC 44.2 41.8 55."
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.46408310532569885,
+        "text": "o accomplish planned subgoals, such as retrieving roommates\u2019 contact information, identify- ing matching payment requests, and issuing reminders. With the TSH, HyperAgent constructs prerequisite-complete sup- port paths for individual subgoals, reducing costly online ex- ploration over the action space. Ablation Study RQ3: Are the main components of HyperAgent essen- tial and effective. First, we compare HyperAgent with two variants. In Variant 1, we remove the retrieved graph con- text, including tool-schema dependencies, and retain only simplified tool descriptions during DAG planning and re- finement. In Variant 2, we remove the Tool Support Sub- graphs for each subtask and use the top-K tools with the highest semantic similarity to the subgoal. As shown in Fig- ure 3, HyperAgent achieves higher task performance while using fewer tokens and API calls. Removing either com- ponent consistently degrades end-to-end task performance on both Test-N and Test-C. This trend suggests that gra"
+      },
+      {
+        "paper_id": "2608.02650v1",
+        "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+        "score": 0.4609564542770386,
+        "text": "di- dates by jointly considering the strength of the schema-level dependency and their semantic relevance to the operation\u2013 level task interpretation: sback(e, dop t ) = w(vo, vi) \u00b7 cos \u0000 z(e), z(dop t ) \u0001 . (2) For each frontier node, we retain the top-K producer candi- dates and add them to the retrieved hyperedge set. The input nodes of the newly added producers form the next backward Phase 1: Simplified Hypergraph Construction (Offline) Phase 2: Simplified Retrieval & DAG Generation (Online) Phase 3: Topological Execution & Online Refinement Graph Conversion Graph Conversion Assistant Assistant Tool-Schema Hypergraph (TSH) Each tool is an N-to-N hyperedge; schema dependencies bridge tools Supervisor Instruction Grounded Agent State Assistant 1 Assistant 2 Assistant 3 Structured Task Interpretation Tool Context Graph Extraction Top-K bounded backward expansion from two anchor types Task DAG Generation Serialize tools + port-level dependency evidence Task DAG Grounded Agent State Gro"
+      }
+    ]
+  }
+]

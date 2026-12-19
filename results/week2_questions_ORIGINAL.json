@@ -1,0 +1,156 @@
+[
+  {
+    "question": "What percentage of user requests received by LLM-driven agents are identical or similar?",
+    "answer": "About 30%",
+    "excerpt": "Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar.",
+    "paper_id": "2512.21309v2",
+    "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+    "type": "factual"
+  },
+  {
+    "question": "What is the title of the research paper and who are the authors?",
+    "answer": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents\nKaiyue Yang, Yuyan Bu, Jingwei Yi, Yuchi Wang, Biyu Zhou, Juntao Dai, Songlin Hu, Yaodong Yang",
+    "excerpt": "Kaiyue Yang1,2*, Yuyan Bu2*, Jingwei Yi2, Yuchi Wang3, Biyu Zhou1, Juntao Dai2,4, Songlin Hu1,5\u2020, Yaodong Yang2,4\u2020\nAbstract",
+    "paper_id": "2606.20023v2",
+    "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+    "type": "factual"
+  },
+  {
+    "question": "What components does the proposed approach for large language model (LLM) agents consist of?",
+    "answer": "The proposed approach for large language model (LLM) agents consists of a planner, caller, and summarizer.",
+    "excerpt": "Each component is implemented by a single LLM that focuses on a specific capability and collaborates with other components. The planner is responsible for task planning, the caller invokes tools, and the summarizer summarizes results.",
+    "paper_id": "2401.07324v3",
+    "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+    "type": "factual"
+  },
+  {
+    "question": "Who are the authors of the research paper 'Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios'?",
+    "answer": [
+      "Nicolae Cudlenco, Mihai Masala, Marius Leordeanu"
+    ],
+    "excerpt": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios\nNicolae Cudlenco1,4 , Mihai Masala2 , and Marius Leordeanu1,2,3",
+    "paper_id": "2604.10383v4",
+    "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+    "type": "factual"
+  },
+  {
+    "question": "Who are the authors of the study introducing the 'Focus Agent'?",
+    "answer": [
+      "Taiyu Zhang",
+      "Xuesong Zhang",
+      "Robbe Cools",
+      "Adalberto L. Simeone"
+    ],
+    "excerpt": "Taiyu Zhang, taiyu.zhang@kuleuven.be\nXuesong Zhang, xuesong.zhang@kuleuven.be\nRobbe Cools, robbe.cools@kuleuven.be\nAdalberto L. Simeone, adalberto.simeone@kuleuven.be",
+    "paper_id": "2409.01907v1",
+    "paper_title": "Focus Agent: LLM-Powered Virtual Focus Group",
+    "type": "factual"
+  },
+  {
+    "question": "What is the execution time and GPU memory usage for the Object Detection task using CATP-LLM model?",
+    "answer": "0.13s, 0.43GB",
+    "excerpt": "Object Detection Execution time: 0.13s GPU memory: 0.43GB",
+    "paper_id": "2411.16313v3",
+    "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+    "type": "factual"
+  },
+  {
+    "question": "In what year was the research paper 'Individual Planning in Agent Populations: Exploiting Anonymity and Frame-Action Hypergraphs' first submitted to arXiv?",
+    "answer": "2015-04-02",
+    "excerpt": "arXiv:1503.07220v2  [cs.MA]  2 Apr 2015",
+    "paper_id": "1503.07220v2",
+    "paper_title": "Individual Planning in Agent Populations: Exploiting Anonymity and Frame-Action Hypergraphs",
+    "type": "factual"
+  },
+  {
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "answer": "AGENTGUARD proposes to achieve the baseline of safety guarantee at deployment.",
+    "excerpt": "AGENTGUARD: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration\nJizhou Chen, Georgia Institute of Technology, Samuel Lee Cong, National University of Singapore\nAbstract\nThe integration of tool use into large language models (LLMs) enables agentic systems with real-world impact. In the meantime, compromised agents can execute malicious workflows with more consequential impact, signified by their tool-use capability. We propose AGENTGUARD1, a framework to autonomously discover and validate unsafe tool-use workflows, followed by generating safety constraints to confine the behaviors of agents, achieving the baseline of safety guarantee at deployment.",
+    "paper_id": "2502.09809v1",
+    "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the framework proposed in the paper for dynamic planning and execution?",
+    "answer": "HyperAgent",
+    "excerpt": "Furthermore, we propose HyperAgent, a Tool\u2013Schema Hypergraph-guided framework for dynamic planning and execution.",
+    "paper_id": "2608.02650v1",
+    "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the benchmark and reinforcement learning environment introduced in the paper?",
+    "answer": "RecoAtlas",
+    "excerpt": "We introduce Recommender Atlas (Agentic Tasks for Learning and Assessment in Shopping), or RecoAtlas, a benchmark and reinforcement learning environment...",
+    "paper_id": "2605.18805v2",
+    "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the large language model presented in the excerpt?",
+    "answer": "STAgent",
+    "excerpt": "We present STAgent, an agentic large language model...",
+    "paper_id": "2512.24957v2",
+    "paper_title": "AMAP Agentic Planning Technical Report",
+    "type": "factual"
+  },
+  {
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "answer": "leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre gadgets, respectively.",
+    "excerpt": "All generated code is dynamically analyzed by leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre gadgets, respectively.",
+    "paper_id": "2308.13062v1",
+    "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+    "type": "factual"
+  },
+  {
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "answer": "HDDL 2.1 does not allow the representation of planning problems with numerical and temporal constraints.",
+    "excerpt": "HDDL, a hierarchical extension of the Planning Domain Definition Language (PDDL), unlike PDDL 2.1 does not allow to represent planning problems with numerical and temporal constraints,",
+    "paper_id": "2306.07353v1",
+    "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+    "type": "factual"
+  },
+  {
+    "question": "How do the two papers approach cost-aware tool planning and spatio-temporal understanding in large language models?",
+    "answer": "The first paper, CATP-LLM, focuses on cost-aware tool planning by designing a tool planning language for efficient concurrent tool execution and cost reduction, and proposes a cost-aware offline reinforcement learning algorithm to optimize the performance-cost trade-off. The second paper, STAgent, tackles spatio-temporal understanding by enabling an agentic large language model to interact with ten distinct tools within spatio-temporal scenarios and curating high-quality data for complex reasoning.",
+    "excerpt_a": "To facilitate efficient concurrent tool execution and cost reduction, we design a tool planning language to enhance the LLM for creating multi-branch non-sequential plans. Moreover, we propose a cost-aware offline reinforcement learning algorithm to fine-tune the LLM to optimize the performance-cost trade-off in tool planning.",
+    "excerpt_b": "STAgent is a specialized model capable of interacting with ten distinct tools within spatio-temporal scenarios, enabling it to explore, verify, and refine intermediate steps during complex reasoning. We empower STAgent with these capabilities through a hierarchical data curation framework that identifies high-quality data like a needle in a haystack.",
+    "paper_id_a": "2411.16313v3",
+    "paper_id_b": "2512.24957v2",
+    "type": "synthesis"
+  },
+  {
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "answer": "The issue of over-privileged tool selection in LLMs can be addressed by introducing a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary. This defense reduces unnecessary high-privilege tool use while preserving general capabilities. The proposed multi-LLM framework, on the other hand, surpasses the traditional single-LLM approach in tool learning by decomposing capabilities into a planner, caller, and summarizer, each implemented by a single LLM that focuses on a specific capability and collaborates with others to accomplish the task.",
+    "excerpt_a": "We therefore introduce a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary. Our mitigation experiments show that this defense substantially reduces unnecessary high-privilege tool use while preserving general capabilities.",
+    "excerpt_b": "To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task. Second, the fine-tuned LLM is used to instantiate the planner, caller, and summarizer respectively, which are continually fine-tuned on respective sub-tasks.",
+    "paper_id_a": "2606.20023v2",
+    "paper_id_b": "2401.07324v3",
+    "type": "synthesis"
+  },
+  {
+    "question": "In the recommendation-focused LLM agent papers, what is the first step of the two-stage training paradigm proposed for the framework, and what tools does the RecoAtlas toolkit give a shopping agent?",
+    "answer": "The first step is to fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, giving it a comprehensive understanding of the task. RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity, which the agent uses to generate a structured recommendation report.",
+    "excerpt_a": "To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task.",
+    "excerpt_b": "RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity. Given a shopping query, an agent uses these tools to generate a structured recommendation report.",
+    "paper_id_a": "2401.07324v3",
+    "paper_id_b": "2605.18805v2",
+    "type": "synthesis"
+  },
+  {
+    "question": "REPLACE ME: write a plausible but unanswerable question here",
+    "type": "trick"
+  },
+  {
+    "question": "REPLACE ME",
+    "type": "trick"
+  },
+  {
+    "question": "REPLACE ME",
+    "type": "trick"
+  },
+  {
+    "question": "REPLACE ME",
+    "type": "trick"
+  }
+]

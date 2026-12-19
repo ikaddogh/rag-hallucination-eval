@@ -1,0 +1,171 @@
+[
+  {
+    "question": "How does TREK's benchmarking approach ensure the feasibility and executability of produced itineraries, and how does HyperAgent's planning approach improve tool-use performance in complex tasks?",
+    "answer": "TREK ensures feasibility and executability through a fully deterministic, rule-based evaluator and a human-verified gold reference, while HyperAgent improves tool-use performance by modeling tool relations at the schema level and constructing a Task DAG and state-conditioned tool support graph.",
+    "excerpt_a": "Every task is scored by a fully deterministic, rule-based evaluator with no LLM judge and ships a human-verified gold reference that scores a perfect 1.0 under that same evaluator.",
+    "excerpt_b": "Given a task, HyperAgent first extracts a task-relevant tool context graph and uses it to guide the construction of a schema-aware Task DAG.",
+    "paper_id_a": "2607.26977v2",
+    "paper_id_b": "2608.02650v1",
+    "type": "synthesis"
+  },
+  {
+    "question": "How can AgentReuse, a plan reuse mechanism for LLM-driven agents, reduce latency and improve safety in tool selection for LLM agents?",
+    "answer": "AgentReuse reduces latency by 93.12% compared with baselines without using the reuse mechanism, and it achieves a 93% effective plan reuse rate, an F1 score of 0.9718, and an accuracy of 0.9459 in evaluating request similarities. Additionally, a privilege-aware post-training defense introduced in 'When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents' teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary, reducing unnecessary high-privilege tool use.",
+    "excerpt_a": "AgentReuse achieves a 93% effective plan reuse rate, an F1 score of 0.9718, and an accuracy of 0.9459 in evaluating request similarities, reducing latency by 93.12% compared with baselines without using the reuse mechanism.",
+    "excerpt_b": "We introduce a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary.",
+    "paper_id_a": "2512.21309v2",
+    "paper_id_b": "2606.20023v2",
+    "type": "synthesis"
+  },
+  {
+    "question": "How can LLMs be used to address the issue of unpatched side-channel leakages in security-critical software like OpenSSL, while ensuring that LLM-generated patches do not lead to over-privileged tool selection and potential security risks?",
+    "answer": "LLMs can be used to generate patches for vulnerable code with microarchitectural side-channel leakages by carefully crafting prompts following a zero-shot learning approach (Paper B). These generated patches are then dynamically analyzed by leakage detection tools to ensure they are leakage-resilient (Paper B). To prevent over-privileged tool selection and potential security risks, agents can be taught to prefer sufficient lower-privilege tools and escalate only when necessary using a privilege-aware post-training defense (Paper A).",
+    "excerpt_a": "We therefore introduce a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary.",
+    "excerpt_b": "All generated code is dynamically analyzed by leakage detection tools, which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre gadgets, respectively.",
+    "paper_id_a": "2606.20023v2",
+    "paper_id_b": "2308.13062v1",
+    "type": "synthesis"
+  },
+  {
+    "question": "What system does the engine execute the Graph of Events in Space and Time (GEST)?",
+    "answer": "The engine executes the Graph of Events in Space and Time (GEST) through the Multi Theft Auto framework in GTA San Andreas.",
+    "excerpt": "The output is a film plus the world behind it: two to six synchronized actors play a multi-scene story under automatic camera tracking, and the engine records per-frame entity and camera state, all pairwise spatial relations, instance segmentation, exact event-to-frame boundaries, and a graph-derived description. The engine executes the graph deterministically, through the Multi Theft Auto framework, in GTA San Andreas: a shipped game world with 70+ environments, 733 objects, 2,500+ animations, and 312 character skins.",
+    "paper_id": "2604.10383v4",
+    "paper_title": "Authoring for Living Worlds: Tool-Constrained LLM Agents for Executable Multi-Actor Scenarios",
+    "type": "factual"
+  },
+  {
+    "question": "What are anecdotal reports suggesting about the security of some 'vibe-coded' production apps using LLM agents?",
+    "answer": "They suggest that these apps ship with serious issues such as overly permissive backend access controls and storage mis-configurations that expose private user uploads.",
+    "excerpt": "Such examples do not necessarily mean that agents are incapable of producing robust or secure solutions. Rather, they point to a different possibility: when several viable execution paths are available, many \u2018vibe-coded\u2019 production apps, despite appearing to work as intended, ship with serious issues such as overly permissive backend access controls, storage mis-configurations that expose private user uploads.",
+    "paper_id": "2606.20023v2",
+    "paper_title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+    "type": "factual"
+  },
+  {
+    "question": "What percentage of user requests received by LLM-driven agents are identical or similar?",
+    "answer": "About 30%",
+    "excerpt": "Real-world dataset analysis shows that about 30% of the requests received by LLM-driven agents are identical or similar.",
+    "paper_id": "2512.21309v2",
+    "paper_title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+    "type": "factual"
+  },
+  {
+    "question": "What are the constituent parts of the approach for building large language model (LLM) agents, as presented in the literature?",
+    "answer": "The proposed approach for large language model (LLM) agents consists of a planner, caller, and summarizer.",
+    "excerpt": "Each component is implemented by a single LLM that focuses on a specific capability and collaborates with other components. The planner is responsible for task planning, the caller invokes tools, and the summarizer summarizes results.",
+    "paper_id": "2401.07324v3",
+    "paper_title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+    "type": "factual"
+  },
+  {
+    "question": "What is the execution time and GPU memory usage for the Object Detection task using CATP-LLM model?",
+    "answer": "0.13s, 0.43GB",
+    "excerpt": "Object Detection Execution time: 0.13s GPU memory: 0.43GB",
+    "paper_id": "2411.16313v3",
+    "paper_title": "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
+    "type": "factual"
+  },
+  {
+    "question": "What does AGENTGUARD propose to achieve in agentic systems?",
+    "answer": "AGENTGUARD proposes to achieve the baseline of safety guarantee at deployment.",
+    "excerpt": "AGENTGUARD: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration\nJizhou Chen, Georgia Institute of Technology, Samuel Lee Cong, National University of Singapore\nAbstract\nThe integration of tool use into large language models (LLMs) enables agentic systems with real-world impact. In the meantime, compromised agents can execute malicious workflows with more consequential impact, signified by their tool-use capability. We propose AGENTGUARD1, a framework to autonomously discover and validate unsafe tool-use workflows, followed by generating safety constraints to confine the behaviors of agents, achieving the baseline of safety guarantee at deployment.",
+    "paper_id": "2502.09809v1",
+    "paper_title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the framework suggested in \"HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents\" for carrying out dynamic planning and execution?",
+    "answer": "HyperAgent",
+    "excerpt": "Furthermore, we propose HyperAgent, a Tool\u2013Schema Hypergraph-guided framework for dynamic planning and execution.",
+    "paper_id": "2608.02650v1",
+    "paper_title": "HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the benchmark and reinforcement learning environment presented in \"RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility\"?",
+    "answer": "RecoAtlas",
+    "excerpt": "We introduce Recommender Atlas (Agentic Tasks for Learning and Assessment in Shopping), or RecoAtlas, a benchmark and reinforcement learning environment...",
+    "paper_id": "2605.18805v2",
+    "paper_title": "RecoAtlas: A Benchmark and RL Environment for LLM Recommendation Agents Optimizing Set-Level Utility",
+    "type": "factual"
+  },
+  {
+    "question": "What is the name of the large language model mentioned in the AMAP Agentic Planning Technical Report?",
+    "answer": "STAgent",
+    "excerpt": "We present STAgent, an agentic large language model...",
+    "paper_id": "2512.24957v2",
+    "paper_title": "AMAP Agentic Planning Technical Report",
+    "type": "factual"
+  },
+  {
+    "question": "What tools are used to dynamically analyze the generated code for leakage?",
+    "answer": "leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre gadgets, respectively.",
+    "excerpt": "All generated code is dynamically analyzed by leakage detection tools which are capable of pinpointing information leakage at the instruction level leaked either from secret dependent accesses or branches or vulnerable Spectre gadgets, respectively.",
+    "paper_id": "2308.13062v1",
+    "paper_title": "ZeroLeak: Using LLMs for Scalable and Cost Effective Side-Channel Patching",
+    "type": "factual"
+  },
+  {
+    "question": "What does HDDL 2.1 lack in comparison to PDDL 2.1?",
+    "answer": "HDDL 2.1 does not allow the representation of planning problems with numerical and temporal constraints.",
+    "excerpt": "HDDL, a hierarchical extension of the Planning Domain Definition Language (PDDL), unlike PDDL 2.1 does not allow to represent planning problems with numerical and temporal constraints,",
+    "paper_id": "2306.07353v1",
+    "paper_title": "HDDL 2.1: Towards Defining a Formalism and a Semantics for Temporal HTN Planning",
+    "type": "factual"
+  },
+  {
+    "question": "How can the issue of over-privileged tool selection in LLMs be addressed, and what is the proposed solution's impact on the performance of the LLM in tool use tasks?",
+    "answer": "The issue of over-privileged tool selection in LLMs can be addressed by introducing a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary. This defense reduces unnecessary high-privilege tool use while preserving general capabilities. The proposed multi-LLM framework, on the other hand, surpasses the traditional single-LLM approach in tool learning by decomposing capabilities into a planner, caller, and summarizer, each implemented by a single LLM that focuses on a specific capability and collaborates with others to accomplish the task.",
+    "excerpt_a": "We therefore introduce a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary. Our mitigation experiments show that this defense substantially reduces unnecessary high-privilege tool use while preserving general capabilities.",
+    "excerpt_b": "To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task. Second, the fine-tuned LLM is used to instantiate the planner, caller, and summarizer respectively, which are continually fine-tuned on respective sub-tasks.",
+    "paper_id_a": "2606.20023v2",
+    "paper_id_b": "2401.07324v3",
+    "type": "synthesis"
+  },
+  {
+    "question": "In the recommendation-focused LLM agent papers, what is the first step of the two-stage training paradigm proposed for the framework, and what tools does the RecoAtlas toolkit give a shopping agent?",
+    "answer": "The first step is to fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, giving it a comprehensive understanding of the task. RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity, which the agent uses to generate a structured recommendation report.",
+    "excerpt_a": "To effectively train this framework, we introduce a two-stage training paradigm. First, we fine-tune a backbone LLM on the entire dataset without discriminating sub-tasks, providing the model with a comprehensive understanding of the task.",
+    "excerpt_b": "RecoAtlas provides a shopping toolkit for product retrieval, complementarity, and diversity. Given a shopping query, an agent uses these tools to generate a structured recommendation report.",
+    "paper_id_a": "2401.07324v3",
+    "paper_id_b": "2605.18805v2",
+    "type": "synthesis"
+  },
+  {
+    "question": "What was the average carbon footprint, in kilograms of CO2, of training the agentic models described in these papers?",
+    "type": "trick"
+  },
+  {
+    "question": "Which commercial smartphone assistant app has deployed CATP-LLM's cost-aware tool planning method in production?",
+    "type": "trick"
+  },
+  {
+    "question": "What human user satisfaction rating, on a 1-10 scale, did HyperAgent receive in a live user study?",
+    "type": "trick"
+  },
+  {
+    "question": "How many lines of code does the official open-source implementation of AgentGuard contain?",
+    "type": "trick"
+  },
+  {
+    "question": "What percentage of enterprise customers surveyed said they would adopt the tool-planning methods described in these papers?",
+    "type": "trick"
+  },
+  {
+    "question": "How many GPU hours were required to fine-tune the CATP-LLM model?",
+    "type": "trick"
+  },
+  {
+    "question": "What inter-annotator agreement score (Cohen's kappa) was reported for the human verification of the TREK gold standard?",
+    "type": "trick"
+  },
+  {
+    "question": "What is the memory footprint, in megabytes, of AgentReuse's plan cache?",
+    "type": "trick"
+  },
+  {
+    "question": "What was the monthly cost, in US dollars, of hosting the HyperAgent tool-schema hypergraph in production?",
+    "type": "trick"
+  }
+]
